@@ -1,0 +1,390 @@
+{
+  "fonte": "InfoDengue, Relatório da Situação das Arboviroses por município",
+  "extracao": "Trechos dos relatórios HTML públicos, consultados por município e semana. O título, a semana, a situação de alerta e a linha da tabela na seção de dengue foram extraídos do HTML; os espaços foram normalizados apenas no texto. O hash identifica a resposta HTML original.",
+  "relatorios": {
+    "3205002": [
+      {
+        "SE": 201515,
+        "url": "https://info.dengue.mat.br/report/ES/3205002/201515",
+        "consulta_em": "2026-11-19T02:16:55-03:00",
+        "http": 200,
+        "sha256_html_original": "36e9d364f7c421a38636c2857cc77728615e0116e592930344783a7f134f851a",
+        "titulo": "Relatório da Situação das Arboviroses em Serra - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 15/2015",
+        "situacao_exibida": "Situação de alerta do município: Amarelo",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "201515",
+          "temp.min": "22.4",
+          "casos notif.": "84",
+          "casos_est": "84",
+          "incidência": "15.9",
+          "nivel": "amarelo"
+        }
+      },
+      {
+        "SE": 201546,
+        "url": "https://info.dengue.mat.br/report/ES/3205002/201546",
+        "consulta_em": "2026-11-19T02:17:00-03:00",
+        "http": 200,
+        "sha256_html_original": "0126af696a48e1fc4913258a29903e537aab119cf80a1ffea5554887defc8ad6",
+        "titulo": "Relatório da Situação das Arboviroses em Serra - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 46/2015",
+        "situacao_exibida": "Situação de alerta do município: Laranja",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "201546",
+          "temp.min": "24.3",
+          "casos notif.": "76",
+          "casos_est": "76",
+          "incidência": "14.4",
+          "nivel": "laranja"
+        }
+      },
+      {
+        "SE": 201650,
+        "url": "https://info.dengue.mat.br/report/ES/3205002/201650",
+        "consulta_em": "2026-11-19T02:17:05-03:00",
+        "http": 200,
+        "sha256_html_original": "e721d6e2e7f120c6ca52fdc6e4bf3f90a76fa12c980f220feac8d8fdc3f2b5bb",
+        "titulo": "Relatório da Situação das Arboviroses em Serra - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 50/2016",
+        "situacao_exibida": "Situação de alerta do município: Amarelo",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "201650",
+          "temp.min": "24.8",
+          "casos notif.": "29",
+          "casos_est": "29",
+          "incidência": "5.5",
+          "nivel": "amarelo"
+        }
+      },
+      {
+        "SE": 201848,
+        "url": "https://info.dengue.mat.br/report/ES/3205002/201848",
+        "consulta_em": "2026-11-19T02:17:10-03:00",
+        "http": 200,
+        "sha256_html_original": "ca9c37f9ad8ae2c6cbea8f82fbf59bc64cc3d2a0f27431c11d5696157ccff3cd",
+        "titulo": "Relatório da Situação das Arboviroses em Serra - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 48/2018",
+        "situacao_exibida": "Situação de alerta do município: Amarelo",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "201848",
+          "temp.min": "23.0",
+          "casos notif.": "32",
+          "casos_est": "32",
+          "incidência": "6.1",
+          "nivel": "amarelo"
+        }
+      },
+      {
+        "SE": 201852,
+        "url": "https://info.dengue.mat.br/report/ES/3205002/201852",
+        "consulta_em": "2026-11-19T02:17:14-03:00",
+        "http": 200,
+        "sha256_html_original": "d4d8a5f774381499150aac85f34b946d3e626ee014387571a57c4a730204cdec",
+        "titulo": "Relatório da Situação das Arboviroses em Serra - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 52/2018",
+        "situacao_exibida": "Situação de alerta do município: Laranja",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "201852",
+          "temp.min": "23.1",
+          "casos notif.": "105",
+          "casos_est": "105",
+          "incidência": "19.9",
+          "nivel": "laranja"
+        }
+      },
+      {
+        "SE": 201904,
+        "url": "https://info.dengue.mat.br/report/ES/3205002/201904",
+        "consulta_em": "2026-11-19T02:17:19-03:00",
+        "http": 200,
+        "sha256_html_original": "3454dc5025a38c0b915861751988028983bd26ec146af2f9fa564f9c0bfdbfcd",
+        "titulo": "Relatório da Situação das Arboviroses em Serra - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 04/2019",
+        "situacao_exibida": "Situação de alerta do município: Vermelho",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "201904",
+          "temp.min": "24.1",
+          "casos notif.": "311",
+          "casos_est": "311",
+          "incidência": "59.0",
+          "nivel": "vermelho"
+        }
+      },
+      {
+        "SE": 202007,
+        "url": "https://info.dengue.mat.br/report/ES/3205002/202007",
+        "consulta_em": "2026-11-19T02:17:24-03:00",
+        "http": 200,
+        "sha256_html_original": "e1993b274998b772b45de296d02857a87f1c8a98e6378a3f882b2483a98a3bd3",
+        "titulo": "Relatório da Situação das Arboviroses em Serra - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 07/2020",
+        "situacao_exibida": "Situação de alerta do município: Vermelho",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "202007",
+          "temp.min": "24.0",
+          "casos notif.": "289",
+          "casos_est": "289",
+          "incidência": "54.8",
+          "nivel": "vermelho"
+        }
+      },
+      {
+        "SE": 202151,
+        "url": "https://info.dengue.mat.br/report/ES/3205002/202151",
+        "consulta_em": "2026-11-19T02:17:28-03:00",
+        "http": 200,
+        "sha256_html_original": "41767dea1659a9e93956e8a43728ad432bf857cb53dd917f800dd6a61dfb64f6",
+        "titulo": "Relatório da Situação das Arboviroses em Serra - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 51/2021",
+        "situacao_exibida": "Situação de alerta do município: Verde",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "202151",
+          "temp.min": "23.3",
+          "casos notif.": "4",
+          "casos_est": "4",
+          "incidência": "0.8",
+          "nivel": "verde"
+        }
+      },
+      {
+        "SE": 202204,
+        "url": "https://info.dengue.mat.br/report/ES/3205002/202204",
+        "consulta_em": "2026-11-19T02:17:32-03:00",
+        "http": 200,
+        "sha256_html_original": "65f6d420d98aca3334bde5168b1f529b6198bc2bc77443e41c609390385600f7",
+        "titulo": "Relatório da Situação das Arboviroses em Serra - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 04/2022",
+        "situacao_exibida": "Situação de alerta do município: Amarelo",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "202204",
+          "temp.min": "25.1",
+          "casos notif.": "11",
+          "casos_est": "11",
+          "incidência": "2.1",
+          "nivel": "amarelo"
+        }
+      },
+      {
+        "SE": 202413,
+        "url": "https://info.dengue.mat.br/report/ES/3205002/202413",
+        "consulta_em": "2026-11-19T02:17:37-03:00",
+        "http": 200,
+        "sha256_html_original": "79faa082df48238917e3d02dc04af8199b5c6b1a311a908e0089c09c1af05c63",
+        "titulo": "Relatório da Situação das Arboviroses em Serra - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 13/2024",
+        "situacao_exibida": "Situação de alerta do município: Vermelho",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "202413",
+          "temp.min": "23.6",
+          "casos notif.": "1106",
+          "casos_est": "1106",
+          "incidência": "202.4",
+          "nivel": "vermelho"
+        }
+      }
+    ],
+    "3201209": [
+      {
+        "SE": 201515,
+        "url": "https://info.dengue.mat.br/report/ES/3201209/201515",
+        "consulta_em": "2026-11-19T02:16:55-03:00",
+        "http": 200,
+        "sha256_html_original": "87311fef747cf325d7cb3680b4fcec91b519f72d6972c3414886eca11dcf9c3a",
+        "titulo": "Relatório da Situação das Arboviroses em Cachoeiro de Itapemirim - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 15/2015",
+        "situacao_exibida": "Situação de alerta do município: Laranja",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "201515",
+          "temp.min": "22.4",
+          "casos notif.": "58",
+          "casos_est": "58",
+          "incidência": "27.5",
+          "nivel": "laranja"
+        }
+      },
+      {
+        "SE": 201546,
+        "url": "https://info.dengue.mat.br/report/ES/3201209/201546",
+        "consulta_em": "2026-11-19T02:16:59-03:00",
+        "http": 200,
+        "sha256_html_original": "5ee6250fc75973c2e383bed45c5460bac519d8045dcbf03567756fa75274099b",
+        "titulo": "Relatório da Situação das Arboviroses em Cachoeiro de Itapemirim - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 46/2015",
+        "situacao_exibida": "Situação de alerta do município: Vermelho",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "201546",
+          "temp.min": "24.3",
+          "casos notif.": "216",
+          "casos_est": "216",
+          "incidência": "102.6",
+          "nivel": "vermelho"
+        }
+      },
+      {
+        "SE": 201650,
+        "url": "https://info.dengue.mat.br/report/ES/3201209/201650",
+        "consulta_em": "2026-11-19T02:17:03-03:00",
+        "http": 200,
+        "sha256_html_original": "cbe4d075b89a4613ad1cfa6425c7b7205e559221a233568dfdfe485cab5fd93c",
+        "titulo": "Relatório da Situação das Arboviroses em Cachoeiro de Itapemirim - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 50/2016",
+        "situacao_exibida": "Situação de alerta do município: Amarelo",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "201650",
+          "temp.min": "24.8",
+          "casos notif.": "29",
+          "casos_est": "29",
+          "incidência": "13.8",
+          "nivel": "amarelo"
+        }
+      },
+      {
+        "SE": 201848,
+        "url": "https://info.dengue.mat.br/report/ES/3201209/201848",
+        "consulta_em": "2026-11-19T02:17:08-03:00",
+        "http": 200,
+        "sha256_html_original": "4084abc8e816c97a9b78eb28ee89ff0fb206051fa986681108b37d760c4af9a8",
+        "titulo": "Relatório da Situação das Arboviroses em Cachoeiro de Itapemirim - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 48/2018",
+        "situacao_exibida": "Situação de alerta do município: Verde",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "201848",
+          "temp.min": "23.0",
+          "casos notif.": "20",
+          "casos_est": "20",
+          "incidência": "9.5",
+          "nivel": "verde"
+        }
+      },
+      {
+        "SE": 201852,
+        "url": "https://info.dengue.mat.br/report/ES/3201209/201852",
+        "consulta_em": "2026-11-19T02:17:12-03:00",
+        "http": 200,
+        "sha256_html_original": "ee9151fe77172af680911973f824dd35cb297a6dbf1d48ba90f82773efd41e03",
+        "titulo": "Relatório da Situação das Arboviroses em Cachoeiro de Itapemirim - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 52/2018",
+        "situacao_exibida": "Situação de alerta do município: Verde",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "201852",
+          "temp.min": "23.1",
+          "casos notif.": "16",
+          "casos_est": "16",
+          "incidência": "7.6",
+          "nivel": "verde"
+        }
+      },
+      {
+        "SE": 201904,
+        "url": "https://info.dengue.mat.br/report/ES/3201209/201904",
+        "consulta_em": "2026-11-19T02:17:17-03:00",
+        "http": 200,
+        "sha256_html_original": "3cc0e4eed6d73dd7abe0ba75db6c2524637578422ddad32b4c88cc4f2afafa9a",
+        "titulo": "Relatório da Situação das Arboviroses em Cachoeiro de Itapemirim - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 04/2019",
+        "situacao_exibida": "Situação de alerta do município: Amarelo",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "201904",
+          "temp.min": "24.1",
+          "casos notif.": "31",
+          "casos_est": "31",
+          "incidência": "14.7",
+          "nivel": "amarelo"
+        }
+      },
+      {
+        "SE": 202007,
+        "url": "https://info.dengue.mat.br/report/ES/3201209/202007",
+        "consulta_em": "2026-11-19T02:17:21-03:00",
+        "http": 200,
+        "sha256_html_original": "6462baa798828cf420e9630f1eb09a12df044f7c4c006406e92af995a0a25e19",
+        "titulo": "Relatório da Situação das Arboviroses em Cachoeiro de Itapemirim - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 07/2020",
+        "situacao_exibida": "Situação de alerta do município: Vermelho",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "202007",
+          "temp.min": "24.0",
+          "casos notif.": "301",
+          "casos_est": "301",
+          "incidência": "142.9",
+          "nivel": "vermelho"
+        }
+      },
+      {
+        "SE": 202151,
+        "url": "https://info.dengue.mat.br/report/ES/3201209/202151",
+        "consulta_em": "2026-11-19T02:17:26-03:00",
+        "http": 200,
+        "sha256_html_original": "aef0336d5aa70238acd42bdeb1fa125bb9d4bfff1374cb11e639f09d219322f9",
+        "titulo": "Relatório da Situação das Arboviroses em Cachoeiro de Itapemirim - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 51/2021",
+        "situacao_exibida": "Situação de alerta do município: Verde",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "202151",
+          "temp.min": "23.3",
+          "casos notif.": "0",
+          "casos_est": "0",
+          "incidência": "0.0",
+          "nivel": "verde"
+        }
+      },
+      {
+        "SE": 202204,
+        "url": "https://info.dengue.mat.br/report/ES/3201209/202204",
+        "consulta_em": "2026-11-19T02:17:30-03:00",
+        "http": 200,
+        "sha256_html_original": "7fd60599987b9a51b8e53be290bf3a27d24c0098b430647250f85e15834d06cc",
+        "titulo": "Relatório da Situação das Arboviroses em Cachoeiro de Itapemirim - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 04/2022",
+        "situacao_exibida": "Situação de alerta do município: Amarelo",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "202204",
+          "temp.min": "25.1",
+          "casos notif.": "9",
+          "casos_est": "9",
+          "incidência": "4.3",
+          "nivel": "amarelo"
+        }
+      },
+      {
+        "SE": 202413,
+        "url": "https://info.dengue.mat.br/report/ES/3201209/202413",
+        "consulta_em": "2026-11-19T02:17:34-03:00",
+        "http": 200,
+        "sha256_html_original": "c5124485f864af3edfe9ab99e25cd11acb1cad4a06615d711230b32e496e5de5",
+        "titulo": "Relatório da Situação das Arboviroses em Cachoeiro de Itapemirim - Espírito Santo",
+        "semana_exibida": "Semana epidemiológica: 13/2024",
+        "situacao_exibida": "Situação de alerta do município: Vermelho",
+        "secao": "Situação da Dengue",
+        "linha_tabela": {
+          "SE": "202413",
+          "temp.min": "21.6",
+          "casos notif.": "211",
+          "casos_est": "211",
+          "incidência": "107.6",
+          "nivel": "vermelho"
+        }
+      }
+    ]
+  }
+}
