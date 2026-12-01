@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserva bytes exatos dos dados congelados para integridade SHA-256
+data/raw/** -text
+

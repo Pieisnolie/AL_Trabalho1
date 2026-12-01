@@ -1,0 +1,72 @@
+{
+  "consulta_em": "2026-11-19",
+  "municipio": "Serra (ES)",
+  "geocode": 3205002,
+  "serra": {
+    "2023": {
+      "sesa": {
+        "titulo": "Boletim Epidemiológico Regional – Arboviroses n.º 52/2023",
+        "orgao": "Sesa/ES, Superintendência Regional de Saúde da Região Metropolitana",
+        "url": "https://saude.es.gov.br/media/Regionais%20de%20Sa%C3%BAde/Metropolitana/Boletim%20Arboviroses%20n52%20-%202023%20-%20SRSV_SE%2052.pdf?v=1704308072000",
+        "url_indice": "https://saude.es.gov.br/metropolitana/boletinsarboviroses",
+        "publicado_em": "2024-01-03",
+        "extracao_esus_vs_em": "2024-01-02",
+        "cobertura": "Ano epidemiológico de 2023, SE 01–52",
+        "localizador": "PDF, p. 5, “Distribuição das notificações de dengue por critério de confirmação em cada município no ano de 2023”, linha Serra",
+        "sha256_original": "f47a1449d3a8bf784c522eb4dff3165aec40efb4324c18fea87a33be39fcb9c9",
+        "notificados": 26886,
+        "confirmados_laboratorial": 5406,
+        "confirmados_clinico_epidemiologico": 20887,
+        "descartados": 445,
+        "em_investigacao": 36,
+        "em_branco_ignorado_inconsistencia": 110,
+        "nota": "O total de notificações é o valor impresso. As cinco categorias impressas somam 26.884. A diferença interna de dois registros foi preservada."
+      }
+    },
+    "2024": {
+      "sesa": {
+        "titulo": "Saúde recebe 268.425 testes rápidos de dengue e organiza distribuição aos municípios",
+        "orgao": "Sesa/ES",
+        "url": "https://mosquito.saude.es.gov.br/Not%C3%ADcia/saude-recebe-268-425-testes-rapidos-de-dengue-e-organiza-distribuicao-aos-municipios",
+        "publicado_em": "2025-01-31",
+        "atualizado_em": "2025-02-03",
+        "cobertura": "Ano de 2024",
+        "localizador": "“Distribuição de testes rápidos (TR) por município”, linha Serra, coluna “Casos notificados em 2024”",
+        "sha256_original": "2e23fbccf01648c13d021accd836c7eb9132378969e6fc279d07f7a022daae61",
+        "notificados": 21399,
+        "nota": "A tabela da notícia registra as notificações anuais usadas para dimensionar a remessa de testes rápidos."
+      },
+      "rag": {
+        "titulo": "Relatório Anual de Gestão 2024",
+        "orgao": "Prefeitura Municipal da Serra, Secretaria Municipal de Saúde",
+        "url": "https://www.serra.es.gov.br/arquivo/1749233813042-rag-2024.pdf",
+        "cobertura": "Janeiro a dezembro de 2024",
+        "localizador": "Páginas impressas 28–29 (p. 29–30 do PDF), Tabela 21 e parágrafo a seguir",
+        "sha256_original": "a135096d7e3e5ea74eb912d5a27f3e7fe0dfd86ea4a46d9b8b87a00ba9ffb0c8",
+        "provaveis": 21107,
+        "confirmados": 20290,
+        "nota": "O parágrafo chama de prováveis os 21.107 registros rotulados como Notificados na tabela e descreve os confirmados por critérios clínicos e/ou laboratoriais. A fonte indicada é o sistema e-SUS VS/VS, com extração PMS/Sesa/SVS/GVE."
+      }
+    }
+  },
+  "estado": {
+    "2024": {
+      "titulo": "52.º Boletim epidemiológico da dengue",
+      "orgao": "Sesa/ES",
+      "url": "https://mosquito.saude.es.gov.br/Media/dengue/Boletim%20Epidemiologico/2024/SE%2052%202024%20-%2052%C2%BA%20Boletim%20epidemiol%C3%B3gico%20da%20Dengue.pdf",
+      "url_indice": "https://mosquito.saude.es.gov.br/Boletins-Dengue",
+      "publicado_em": "2025-01-03",
+      "cobertura": "Ano epidemiológico de 2024, SE 01–52",
+      "localizador": "PDF, p. 1–2, 1.º parágrafo e linha Total acumulado do Quadro 1",
+      "sha256_original": "f3f77c99634c78e80757e3f593eac34eab5236de10b0f271cd97296154e5b58e",
+      "provaveis": 241879,
+      "confirmados": 128943,
+      "nota": "O boletim define prováveis como confirmados mais casos em investigação. Os totais anuais são estaduais. As tabelas municipais publicam a incidência das quatro semanas finais."
+    }
+  },
+  "definicao_api": {
+    "url_variaveis": "https://info.dengue.mat.br/tutorial_api_python/",
+    "url_descricao_indicadores": "https://info.dengue.mat.br/relatorios/Nacional/Semanal/BR-2024/BR-202428.pdf",
+    "nota": "A API chama casos de notificações semanais, sujeitas a atualização retroativa. O relatório nacional informa a data do primeiro sintoma como referência. O campo casprov do CSV é mantido com o nome original."
+  }
+}
