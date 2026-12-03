@@ -1,0 +1,12 @@
+ano,serra_casos_api,serra_casprov_api,es_casos_api,es_casprov_api,serra_notificados_sesa,serra_diferenca_notificados_api_menos_sesa,serra_diferenca_percentual_sobre_sesa,serra_confirmados_sesa_soma,serra_descartados_sesa,serra_em_investigacao_sesa,serra_indefinidos_sesa,serra_fonte_sesa_url,serra_fonte_sesa_localizador,serra_fonte_sesa_publicacao,serra_fonte_sesa_extracao,serra_fonte_sesa_nota,serra_provaveis_rag,serra_confirmados_rag,serra_fonte_rag_url,serra_fonte_rag_localizador,es_provaveis_sesa,es_confirmados_sesa,es_fonte_sesa_url,fontes_consulta_em
+2015,4420,4276,45911,36783,,,,,,,,,,,,,,,,,,,,
+2016,5060,4596,53868,41563,,,,,,,,,,,,,,,,,,,,
+2017,764,695,12234,6807,,,,,,,,,,,,,,,,,,,,
+2018,1286,1201,17707,10480,,,,,,,,,,,,,,,,,,,,
+2019,16679,16620,81621,64872,,,,,,,,,,,,,,,,,,,,
+2020,4534,4472,46612,34727,,,,,,,,,,,,,,,,,,,,
+2021,8,0,144,0,,,,,,,,,,,,,,,,,,,,
+2022,1380,122,21583,481,,,,,,,,,,,,,,,,,,,,
+2023,25936,25381,192209,139511,26886,-950,-3.5334374767537007,26293,445,36,110,https://saude.es.gov.br/media/Regionais%20de%20Sa%C3%BAde/Metropolitana/Boletim%20Arboviroses%20n52%20-%202023%20-%20SRSV_SE%2052.pdf?v=1704308072000,"PDF, p. 5, “Distribuição das notificações de dengue por critério de confirmação em cada município no ano de 2023”, linha Serra",2024-01-03,2024-01-02,O total de notificações é o valor impresso. As cinco categorias impressas somam 26.884. A diferença interna de dois registros foi preservada.,,,,,,,,2026-11-19
+2024,21345,20095,256943,166407,21399,-54,-0.25234824057198935,,,,,https://mosquito.saude.es.gov.br/Not%C3%ADcia/saude-recebe-268-425-testes-rapidos-de-dengue-e-organiza-distribuicao-aos-municipios,"“Distribuição de testes rápidos (TR) por município”, linha Serra, coluna “Casos notificados em 2024”",2025-01-31,,A tabela da notícia registra as notificações anuais usadas para dimensionar a remessa de testes rápidos.,21107,20290,https://www.serra.es.gov.br/arquivo/1749233813042-rag-2024.pdf,"Páginas impressas 28–29 (p. 29–30 do PDF), Tabela 21 e parágrafo a seguir",241879,128943,https://mosquito.saude.es.gov.br/Media/dengue/Boletim%20Epidemiologico/2024/SE%2052%202024%20-%2052%C2%BA%20Boletim%20epidemiol%C3%B3gico%20da%20Dengue.pdf,2026-11-19
+2025,6767,6366,74826,28143,,,,,,,,,,,,,,,,,,,,
