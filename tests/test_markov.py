@@ -23,6 +23,9 @@ if str(ROOT) not in sys.path:
 
 from src import markov  # noqa: E402
 
+from src import etapa7  # noqa: E402
+
+
 def test_tabela1_stationary_and_spectrum():
     P = markov.P_REF
     assert markov.is_stochastic(P, tol=1e-14)
@@ -180,4 +183,31 @@ def test_absorption_moments_and_destination_from_survival_iteration():
     np.testing.assert_allclose(res["t_mean"], [2.0], rtol=0, atol=1e-12)
     np.testing.assert_allclose(res["t_var"], [2.0], rtol=0, atol=1e-12)
     np.testing.assert_allclose(res["B"], [[0.25, 0.75]], rtol=0, atol=1e-12)
+
+def test_forecast_keeps_test_weeks_out_of_training_and_checks_each_power():
+    history = pd.DataFrame(
+        {
+            "SE": [202247, 202248, 202249, 202250, 202251, 202252, *range(202301, 202311)],
+            "nivel": [1, 2, 3, 4, 1, 1, *([1] * 10)],
+            "data_iniSE": pd.date_range("2022-11-20", periods=16, freq="7D"),
+        }
+    )
+    changed_test = history.copy()
+    changed_test.loc[changed_test["SE"] >= 202301, "nivel"] = 4
+
+    forecast = etapa7.evaluate_municipality_forecast(history)
+    changed = etapa7.evaluate_municipality_forecast(changed_test)
+
+    expected_P = [[0.5, 0.5, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1], [1, 0, 0, 0]]
+    assert forecast["n_train_transitions"] == changed["n_train_transitions"] == 5
+    np.testing.assert_array_equal(forecast["P_train"], expected_P)
+    np.testing.assert_array_equal(changed["P_train"], expected_P)
+    np.testing.assert_array_equal(forecast["pi_train"], changed["pi_train"])
+    assert forecast["no_train_test_overlap"] and changed["no_train_test_overlap"]
+
+    assert {h: result["n_forecasts"] for h, result in forecast["horizons"].items()} == {1: 9, 4: 6, 8: 2}
+    assert forecast["horizons"][1]["markov"]["brier"] == pytest.approx(0.5)
+    assert forecast["horizons"][1]["markov"]["log"] == pytest.approx(np.log(2))
+    for result in forecast["horizons"].values():
+        assert result["power_diff_norm1"] < 1e-12
     
