@@ -1,0 +1,55 @@
+\documentclass[times,english,brazil,oneside,section=TITLE]{ifes8}
+\usepackage[utf8]{inputenc}
+\usepackage[alf,abnt-full-initials=yes]{abntex2cite}
+\usepackage{amssymb,graphicx,booktabs,float,microtype,xurl}
+\selectlanguage{brazil}
+\captionstyle{\raggedright}
+\normalcaption
+\hypersetup{hidelinks,pdfpagelabels,hypertexnames=false}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\titulo{Vigilância em estados: cadeias de Markov e a dinâmica dos alertas de dengue no Espírito Santo}
+\autor{Bernardo Simão Rosa}
+\instituicao{Instituto Federal do Espírito Santo}
+\curso{Bacharelado em Sistemas de Informação}
+\orientador{Fidelis Zanetti de Castro}
+\preambulo{Trabalho prático da disciplina de Álgebra Linear, semestre 2026/2, do Bacharelado em Sistemas de Informação do Instituto Federal do Espírito Santo, Campus Serra.}
+\tipotrabalho{Trabalho prático de Álgebra Linear}
+\local{Serra}
+\data{2026}
+\begin{document}
+\imprimircapa
+\imprimirfolhaderosto*{}
+\begin{resumo}
+Este trabalho investiga quanto uma cadeia de Markov finita explica a dinâmica dos quatro níveis semanais de alerta do InfoDengue. Foram analisadas séries congeladas de 2015 a 2025 dos 78 municípios capixabas, com destaque para Serra e Cachoeiro de Itapemirim. A partir de contagens de transições, calcularam-se distribuições estacionárias, autovalores, tempos de primeira passagem e probabilidades de absorção, com verificações numéricas por métodos distintos. Em Serra, o modelo estima proporção estacionária de 17,10\% no vermelho e probabilidade de 36,07\% de atingir o vermelho antes de retornar ao verde a partir do amarelo. A avaliação temporal separa 2015--2022 para treino e 2023--2025 para teste. O modelo supera persistência e climatologia nos escores analisados para Serra, mas perde precisão com o horizonte. A comparação entre semestres rejeita a homogeneidade temporal no agregado estadual e o critério de informação de Schwarz favorece a primeira ordem em Serra frente à penalização da segunda. Os resultados caracterizam o indicador de alerta e devem ser interpretados em conjunto com suas definições, revisões e limites territoriais.
+
+\textbf{Palavras-chave:} cadeias de Markov. Álgebra Linear. InfoDengue. Vigilância epidemiológica.
+\end{resumo}
+\begin{resumo}[Abstract]
+\begin{otherlanguage*}{english}
+This study examines how a finite Markov chain describes weekly dynamics in the four InfoDengue alert levels. Frozen records from 2015 through 2025 cover all 78 municipalities of Espírito Santo, with detailed analyses of Serra and Cachoeiro de Itapemirim. Transition counts support estimates of stationary distributions, eigenvalues, first passage times and absorption probabilities, with numerical cross-checks. For Serra, estimated long-run red alert occupancy is 17.10\%, and the probability of reaching red before returning to green from yellow is 36.07\%. Forecasts are fitted to 2015--2022 and evaluated on 2023--2025. The chain outperforms persistence and climatology on the evaluated scores for Serra, but accuracy degrades with horizon. The pooled seasonal test rejects time homogeneity, while the Schwarz information criterion favors first-order memory over a second-order model for Serra. The results describe an alert indicator and are conditional on its definitions, revisions and spatial coverage.
+
+\textbf{Keywords:} Markov chains. Linear algebra. InfoDengue. Public health surveillance.
+\end{otherlanguage*}
+\end{resumo}
+\pdfbookmark[0]{Lista de ilustrações}{lof}
+\listoffigures*
+\cleardoublepage
+\pdfbookmark[0]{Lista de tabelas}{lot}
+\listoftables*
+\cleardoublepage
+\pdfbookmark[0]{Sumário}{toc}
+\tableofcontents*
+\cleardoublepage
+\textual
+\input{introducao}
+\input{fundamentacao}
+\input{dados_metodo}
+\input{resultados}
+\input{discussao}
+\input{conclusao}
+\postextual
+\bibliography{referencias}
+\input{apendices}
+\end{document}
