@@ -4,12 +4,12 @@ Cadeias de Markov e a dinâmica dos alertas de dengue no Espírito Santo. Trabal
 
 ## Integrantes
 
-- Bernardo Simão Rosa (matrícula a preencher)
-- Dominic M. Cassidy (matrícula a preencher)
+- Bernardo Simão Rosa (20212bsi0197)
+- Dominic Michael Cassidy (20222bsi0180)
 
 ## Arquivos para abrir
 
-- **Relatório** `relatorio/AL-2026-2-TemaA.pdf` (gerado por `python relatorio/gerar_relatorio.py`). Contém cinco demonstrações, resultados de E1 a E8, discussão, referências e apêndices.
+- **Relatório** `relatorio/AL-2026-2-TemaA-20212bsi0197-20222bsi0180.pdf` (gerado por `python relatorio/gerar_relatorio.py`). Contém cinco demonstrações, resultados de E1 a E8, discussão, referências e apêndices.
 - **Dados e conferências** `data/raw/`, `data/MANIFEST.txt`, `data/manifest_hashes.json`, `data/canal2_portal_snapshot.json` e `data/canal3_sesa_snapshot.json`.
 - **Resultados** `results/resumo_etapas.json`, `results/e1_auditoria.csv`, `results/tabelas/` e `results/figuras/`.
 
@@ -33,7 +33,7 @@ Para compilar o PDF, use Tectonic 0.17 ou latexmk com XeLaTeX, BibTeX e os pacot
 python relatorio/gerar_relatorio.py
 ```
 
-Se o compilador estiver fora do PATH, use `--engine` com o caminho do executável. Uma instalação nova de Tectonic pode precisar baixar os pacotes LaTeX. O PDF é gravado em `relatorio/AL-2026-2-TemaA.pdf`.
+Se o compilador estiver fora do PATH, use `--engine` com o caminho do executável. Uma instalação nova de Tectonic pode precisar baixar os pacotes LaTeX. O PDF é gravado em `relatorio/AL-2026-2-TemaA-20212bsi0197-20222bsi0180.pdf`.
 
 ## Origem das tabelas e figuras
 
