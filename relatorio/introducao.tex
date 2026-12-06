@@ -1,0 +1,28 @@
+\chapter{Introdução}\label{ch:introducao}
+
+Em 2024, o volume de notificações de dengue no Espírito Santo tornou visível a necessidade de acompanhar a evolução do risco ao longo das semanas. No fechamento estadual daquele ano, a Secretaria da Saúde (Sesa) reportou 241.879 casos prováveis e 128.943 confirmados no estado. São categorias diferentes do mesmo boletim: casos prováveis incluem confirmados e casos em investigação \cite{sesa2024fechamento}. Para estudar a dinâmica temporal, este trabalho usa os níveis do InfoDengue, que sintetizam informação de vigilância em uma classificação semanal por município \cite{infodengue_metodo,codeco2018}.
+
+Os quatro níveis, em ordem, são verde, amarelo, laranja e vermelho. Os níveis são produzidos por regras que usam condições climáticas, notificações, crescimento da transmissão e limiares construídos a partir do histórico \cite{infodengue_metodo}. O próprio sistema pode revisar semanas anteriores. Dois municípios podem exibir a mesma cor com contagens diferentes, e o estado atual pode condensar informação acumulada durante várias semanas. A classificação precisa ser interpretada como saída de outro modelo.
+
+Uma cadeia de Markov organiza a sucessão dessas cores em uma matriz de probabilidades. Cada linha corresponde à cor de origem e cada coluna à cor de destino uma semana adiante. A multiplicação de um vetor-linha pela matriz fornece uma nova distribuição. A mesma representação permite estudar o comportamento de longo prazo, o tempo até visitar um estado crítico e a probabilidade de atingir o vermelho antes de retornar ao verde. O interesse da aplicação está em comparar essas consequências algébricas com o comportamento efetivamente observado.
+
+A pergunta que orienta o estudo é quanto da dinâmica semanal dos alertas pode ser descrito por uma matriz de transição, e que conclusões esse modelo sustenta dadas as hipóteses de homogeneidade e memória de uma semana. A unidade da análise é o município-semana, entre 2015 e 2025. A avaliação enfatiza Serra, município de referência da disciplina, e Cachoeiro de Itapemirim, escolhido após verificação de elegibilidade. O agregado estadual permite examinar o comportamento conjunto e o papel do regime sazonal.
+\clearpage
+
+\section{Objetivos e desenho da investigação}
+
+O objetivo geral é estimar e verificar matrizes de transição dos níveis de alerta e avaliar sua utilidade descritiva e preditiva. Para isso, o trabalho tem cinco objetivos específicos:
+
+\begin{enumerate}
+\item consolidar as séries semanais, calcular transições válidas e confrontar informações com os relatórios do InfoDengue e com uma publicação da vigilância estadual;
+\item estimar as matrizes por máxima verossimilhança, calcular erros-padrão descritivos e medir o impacto da suavização nas proporções estacionárias;
+\item calcular estacionariedade, convergência, primeira passagem e absorção, confrontando caminhos algébricos e comparando os resultados com medidas empíricas;
+\item avaliar previsões de uma, quatro e oito semanas fora do período de treino e compará-las aos métodos de persistência e climatologia;
+\item testar diferenças sazonais, comparar cadeias de primeira e segunda ordens e avaliar a heterogeneidade entre municípios elegíveis.
+\end{enumerate}
+
+Primeiro, são deduzidas as ferramentas necessárias para interpretar cada saída. Em seguida, os dados, suas versões, a seleção dos municípios e as regras de tratamento são documentados. O capítulo de resultados segue a ordem das oito etapas do trabalho. A discussão reúne os limites que surgem ao comparar cálculo, observação e contexto institucional. O apêndice registra os comandos para reconstruir os artefatos e as discrepâncias das conferências numéricas.
+
+A análise de previsão usa uma divisão cronológica entre 2015--2022 e 2023--2025. Como as séries foram congeladas em uma coleta posterior ao período analisado, trata-se de avaliação retrospectiva, condicionada ao histórico disponível na data da coleta. Em uma avaliação operacional, reproduzir a informação disponível em cada data exigiria arquivos de versões semanais. Essa distinção importa principalmente para o uso do indicador em decisões sob incerteza.
+
+O código, os dados congelados, as tabelas e as figuras estão disponíveis no repositório público do trabalho (\url{https://github.com/Pieisnolie/AL_Trabalho1}), na \textit{tag} \texttt{entrega-final}. O arquivo \texttt{README.md} descreve o ambiente, e o Apêndice A indica como reconstruir as saídas.
