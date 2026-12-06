@@ -1,0 +1,24 @@
+\chapter{Dados e método}\label{ch:dados}
+
+\section{Fontes, recorte e integridade}
+
+A fonte analítica é a API pública do InfoDengue \cite{infodengue_api}. Foram coletadas as séries semanais de dengue de 2015 a 2025 para os 78 códigos municipais do Espírito Santo obtidos pela API de Localidades do IBGE. A população residente foi obtida do Censo Demográfico 2022 \cite{ibge2022censo}. Os arquivos brutos foram congelados na coleta de 18 de novembro de 2026. O manifesto registra consulta, horário, quantidade de registros e SHA-256. O hash é recalculado na execução local, garantindo a integridade dos bytes congelados.
+
+Duas fontes adicionais serviram de conferência. No Canal 2, dez semanas foram sorteadas com \texttt{default\_rng(2026)} e verificadas nos relatórios públicos do InfoDengue para Serra e Cachoeiro. A semana, a cor e a contagem de casos foram extraídas das páginas correspondentes. Os endereços consultados e a evidência congelada acompanham o projeto \cite{infodengue_relatorios}. Como relatórios e API pertencem ao mesmo sistema, esse procedimento verifica a coerência entre suas interfaces, sem constituir validação da incidência real.
+
+No Canal 3, comparou-se o total anual de notificações da API em Serra ao boletim regional de encerramento de 2023 da Sesa \cite{sesa2023regional}. A comparação complementar usa uma publicação estadual com notificações anuais municipais de 2024 \cite{sesa2024notificacoes}. Os períodos são definidos pelas semanas epidemiológicas. A data de extração, a revisão das notificações e as definições de casos podem explicar parte da diferença. Essas informações são condições da comparação, não uma tentativa de ajustar as fontes até obter igualdade.
+
+\section{Unidades de análise}
+
+Serra é o município comum da atividade. Cachoeiro de Itapemirim foi escolhido como contraste regional, por ser um polo da região Sul e apresentar observações suficientes em todos os níveis. O critério exige pelo menos 400 transições válidas e cinco semanas em cada nível. Domingos Martins foi a primeira opção considerada. Embora tenha 573 transições, registrou duas semanas no nível 3, o que justificou sua substituição. O agregado estadual resulta de \(\sum_m C^{(m)}\), ou seja, soma das contagens municipais antes da normalização. Ele pondera contribuições pelo número de transições de cada origem e não representa uma média simples de probabilidades nem uma estimativa ponderada pela população.
+
+\clearpage
+\section{Tratamento, treinamento e execução}
+
+Ordenaram-se as séries pelo identificador AAAASS da semana epidemiológica. O calendário usa semanas de domingo a sábado e inclui a semana 53 nos anos em que ela existe. Registros duplicados para a mesma semana são identificados e, quando necessário, prevalece a versão de modelo mais recente. A contagem utiliza somente pares de semanas adjacentes no calendário e com nível válido. Cada interrupção inicia um novo segmento. O teste com série construída à mão inclui uma semana 53, registro duplicado e lacuna para verificar esse comportamento.
+
+As matrizes de transição descritivas usam toda a janela congelada. A validação preditiva, por sua vez, estima a matriz e a climatologia exclusivamente com pares de 2015--2022. A avaliação usa semanas de origem e de destino em 2023--2025. Persistência atribui probabilidade um ao nível da origem, e climatologia usa a distribuição estacionária de treino. Foram avaliados os horizontes de uma, quatro e oito semanas pelos mesmos alvos em cada método.
+
+No modelo de dois semestres, a classificação A ou B depende da semana de origem da transição. O produto \(A=P_A^{26}P_B^{26}\) define um ciclo de referência de 52 semanas. A estimativa para o segundo semestre usa também os pares que começam na semana 53, quando existem. Sua inclusão na contagem e a convenção de um ciclo de referência de 52 são decisões distintas. Para a cadeia de segunda ordem, uma observação válida é uma tripla consecutiva no mesmo segmento. O estado ampliado é \((X_{t-1},X_t)\) e só admite o deslocamento \((i,j)\to(j,k)\).
+
+Os scripts foram executados com Python 3.13.5 e as versões de NumPy, SciPy, pandas, Matplotlib, Requests e pytest estão fixadas em \texttt{requirements.txt}. O comando \texttt{python run\_all.py} lê apenas os dados e evidências congelados e regenera os resultados. O comando \texttt{python -m pytest} reproduz os valores de referência e propriedades do modelo. As origens de cada figura e tabela são identificadas no Apêndice B. As comparações numéricas são executadas antes de salvar o resumo final, com as discrepâncias registradas nos arquivos que sustentam a leitura dos resultados.

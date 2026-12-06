@@ -1,0 +1,72 @@
+\chapter{Fundamentação teórica}\label{ch:fundamentacao}
+
+Seja \(X_t\in\{1,2,3,4\}\) o nível observado na semana \(t\). A hipótese de primeira ordem estabelece que, dado \(X_t=i\), a distribuição de \(X_{t+1}\) independe dos estados anteriores. A homogeneidade acrescenta que \(p_{ij}=\Pr(X_{t+1}=j\mid X_t=i)\) é constante no tempo. Como as quatro alternativas de destino são mutuamente excludentes e exaustivas, \(p_{ij}\geq 0\) e \(\sum_jp_{ij}=1\). A matriz \(P=(p_{ij})\) é estocástica por linhas \cite[cap. 11]{grinstead1997}.
+
+Representamos a distribuição marginal por um vetor-linha \(\mu_t\). A lei da probabilidade total dá \((\mu_{t+1})_j=\sum_i(\mu_t)_ip_{ij}\). Assim, \(\mu_{t+1}=\mu_tP\) e, por iteração, \(\mu_{t+h}=\mu_tP^h\). Se a origem é conhecida e vale \(i\), o vetor inicial é \(e_i\). Para duas fases que atuam nessa ordem, com matrizes \(P_A\) e \(P_B\), o estado final é \((\mu P_A)P_B\), o que determina a ordem dos fatores.
+
+\section{Estocasticidade e localização do espectro}
+
+\textbf{Proposição 1.} O produto de matrizes estocásticas \(P,Q\) de mesma ordem é estocástico. Toda potência não negativa de \(P\) é estocástica.
+
+\textit{Demonstração.} Cada entrada \(\sum_k p_{ik}q_{kj}\) é não negativa. Para a coluna \(\mathbf 1\) de uns, \(PQ\mathbf 1=P(Q\mathbf 1)=P\mathbf 1=\mathbf 1\). Logo as linhas de \(PQ\) somam um. A identidade é estocástica e a indução com \(Q=P\) permite concluir o mesmo para \(P^n\). \(\square\)
+
+\textbf{Proposição 2.} Toda matriz \(P\) estocástica tem autovalor 1, e os autovalores satisfazem \(|\lambda|\leq 1\).
+
+\textit{Demonstração.} A igualdade \(P\mathbf 1=\mathbf 1\) fornece o autovetor associado ao autovalor 1. Para \(Px=\lambda x\), mesmo com \(x\) complexo, vale
+\begin{equation}
+|\lambda|\|x\|_\infty=\|Px\|_\infty\leq\|P\|_\infty\|x\|_\infty=\|x\|_\infty.
+\end{equation}
+A norma matricial \(\|P\|_\infty\) é o máximo das somas absolutas de uma linha e vale 1. Como \(x\neq0\), obtém-se o limite desejado. \(\square\)
+
+\clearpage
+\section{Estacionariedade, primitividade e memória}
+
+Uma distribuição estacionária é um vetor-linha \(\pi\) com entradas não negativas, \(\pi P=\pi\) e \(\pi\mathbf 1=1\). O sistema \((P^\top-I)\pi^\top=0\) é singular. Em uma cadeia finita irredutível, pode-se substituir uma equação redundante pela normalização. Os outros caminhos usados são iterar \(\mu_{k+1}=\mu_kP\) até que \(\|\mu_{k+1}-\mu_k\|_1<10^{-12}\), e normalizar um autovetor de \(P^\top\) associado a 1. Em todos os casos é possível medir o resíduo \(\|\pi P-\pi\|_1\).
+
+Uma cadeia é irredutível quando qualquer estado alcança qualquer outro por um caminho de probabilidade positiva. O período de um estado é o máximo divisor comum de seus tempos possíveis de retorno. Uma cadeia irredutível e aperiódica tem matriz primitiva, isto é, existe \(k\) com \(P^k>0\) entrada a entrada. Por Perron--Frobenius, nesse caso o autovalor 1 é simples, a distribuição estacionária é única e os demais autovalores têm módulo inferior a 1. O limite de Wielandt para o primeiro \(k\) estritamente positivo é \((n-1)^2+1\); com quatro estados, vale 10.
+
+\textbf{Proposição 3.} Se \(P=V\Lambda V^{-1}\) e 1 é simples, a diferença entre a evolução de uma distribuição inicial e a distribuição estacionária é
+\begin{equation}
+  \mu_0P^t-\pi=\sum_{k=2}^n c_k\lambda_k^t w_k^\top,
+\end{equation}
+com \(w_k^\top\) dado pela \(k\)-ésima linha de \(V^{-1}\).
+
+\textit{Demonstração.} As linhas \(w_k^\top\) formam uma base de autovetores à esquerda porque \(V^{-1}P=\Lambda V^{-1}\). Podemos escolher \(w_1^\top=\pi\) por reescalonamento das bases. Para \(\lambda_k\ne1\), a igualdade \(w_k^\top P\mathbf 1=w_k^\top\mathbf 1=\lambda_k w_k^\top\mathbf 1\) implica \(w_k^\top\mathbf 1=0\). Portanto o coeficiente de \(\pi\) em \(\mu_0\) é 1. Aplicar \(P^t\) multiplica cada termo por \(\lambda_k^t\) e deixa \(\pi\) fixa. \(\square\)
+
+Se \(0<|\lambda_2|<1\), a envoltória do modo subdominante cai à metade em \(\ln(1/2)/\ln|\lambda_2|\) semanas. É uma escala do modelo, não o prazo fixo de memória de uma semana específica. Autovalores complexos podem introduzir oscilação. Uma matriz \(V\) mal condicionada amplifica erros de arredondamento. Por isso registramos \(\kappa_1(V)=\|V\|_1\|V^{-1}\|_1\) e comparamos a potência obtida por diagonalização com quadrados sucessivos.
+
+\clearpage
+\section{Primeira passagem e absorção}
+
+\textbf{Proposição 4.} Se \(\|Q^m\|_\infty<1\) para algum inteiro \(m\geq1\), então \(I-Q\) é inversível e sua inversa é \(\sum_{k\geq0}Q^k\).
+
+\textit{Demonstração.} Escrevendo \(k=am+b\), \(0\le b<m\), a submultiplicatividade dá \(\|Q^k\|_\infty\leq\|Q^m\|_\infty^a\|Q^b\|_\infty\). A soma das normas é limitada pelo produto de uma soma finita e uma série geométrica convergente. Além disso, \((I-Q)\sum_{k=0}^KQ^k=I-Q^{K+1}\), e a mesma identidade vale na outra ordem. Como \(Q^{K+1}\to0\), a soma é uma inversa bilateral. \(\square\)
+
+\textbf{Proposição 5.} Para um alvo \(j\), o tempo médio até a primeira visita, ou o primeiro retorno se a origem já é \(j\), satisfaz
+\begin{equation}
+ m_{ij}=1+\sum_{k\ne j}p_{ik}m_{kj}.
+ \label{eq:mfp}
+\end{equation}
+
+\textit{Demonstração.} O primeiro passo sempre custa uma semana. Se ele chega a \(j\), não há espera adicional. Caso vá a \(k\neq j\), a espera adicional esperada é \(m_{kj}\), pela propriedade de Markov. Ponderando pelo destino do primeiro passo, obtém-se a fórmula. Para obter \(m_{jj}\), usa-se a mesma expressão com origem \(j\), depois de resolver as equações para as outras origens. \(\square\)
+
+Como verificação, em cadeia finita irredutível, Kac dá \(m_{jj}=1/\pi_j\). Outra forma de obter a matriz de primeira passagem usa \(Z=(I-P+\mathbf 1\pi)^{-1}\) e \(m_{ij}=(z_{jj}-z_{ij})/\pi_j\), para \(i\ne j\) \cite[cap. 11]{grinstead1997}.
+
+Ao tornar o estado-alvo absorvente, a cadeia possui a submatriz \(Q\) de transições entre estados transientes e a submatriz \(R\) de saídas para os absorventes. A entrada \((Q^k)_{ij}\) é a probabilidade de estar no transiente \(j\) no instante \(k\) sem absorção, partindo de \(i\). Somar essas probabilidades produz \(N_{ij}\), a esperança do número de visitas, incluindo a origem na etapa zero. Logo,
+\begin{equation}
+ N=(I-Q)^{-1},\quad t=N\mathbf 1,\quad
+ \operatorname{Var}(T)=(2N-I)t-t\odot t,\quad B=NR.
+ \label{eq:absorcao}
+\end{equation}
+De fato, \(t=\mathbf1+Qt\) pelo primeiro passo. Para o segundo momento \(s\), vale \(s=\mathbf1+2Qt+Qs\), pois o quadrado de \(1+T'\) inclui o termo \(2T'\). Assim, \(s=N(2t-\mathbf1)=(2N-I)t\). A matriz \(B\) soma as probabilidades \(Q^kR\) de absorção depois de \(k\) passos entre transientes.
+
+\clearpage
+\section{Estimação, comparação de modelos e cálculo numérico}
+
+A contagem \(n_{ij}\) é o número de transições válidas da origem \(i\) para o destino \(j\); \(n_i=\sum_j n_{ij}\). A contribuição da linha \(i\) à log-verossimilhança condicional é \(\sum_jn_{ij}\log p_{ij}\). Com o vínculo \(\sum_jp_{ij}=1\), a condição de máximo para as entradas positivas é \(n_{ij}/p_{ij}=\lambda\), dando \(\hat p_{ij}=n_{ij}/n_i\) para \(n_i>0\). Contagens zero recebem estimativa zero sem suavização. O erro-padrão marginal aproximado é \(\sqrt{\hat p_{ij}(1-\hat p_{ij})/n_i}\). Na borda, o zero desse erro-padrão decorre da aproximação, e transições raras continuam sujeitas a incerteza. A suavização soma \(\alpha=0{,}5\) a cada célula, mudando também o denominador para \(n_i+4\alpha\).
+
+Se \(p_{ii}<1\), a permanência de pelo menos \(k\) semanas consecutivas no estado \(i\), contando a semana de entrada, tem probabilidade \(p_{ii}^{k-1}\). A soma dessas probabilidades dá a duração média geométrica \(1/(1-p_{ii})\). As corridas observadas com fronteiras desconhecidas são tratadas como censuradas.
+
+O escore de Brier multicategoria é a média de \(\|p-e_{X_{t+h}}\|_2^2\). O escore logarítmico é a média de \(-\log\max(10^{-6},p_{X_{t+h}})\). Em ambos, valores menores indicam melhor desempenho. Para sazonalidade, a razão de verossimilhanças \(G^2\) compara uma distribuição de destinos comum a dois semestres com duas distribuições distintas. Sob a aproximação assintótica, a contribuição da linha com \(c_i\) destinos positivos agregados tem \(c_i-1\) graus de liberdade. Na comparação entre ordens, \(BIC=-2\ell+k\ln n\) penaliza o ganho de verossimilhança pelo número \(k\) de parâmetros, usando a mesma amostra de triplas.
+
+A rotina \texttt{numpy.linalg.solve} chama a família LAPACK \texttt{GESV} para resolver sistemas quadrados via fatoração LU com pivotamento parcial \cite{numpy_solve}. A rotina \texttt{numpy.linalg.eig} usa \texttt{GEEV}: para a matriz não simétrica, o problema é reduzido à forma de Hessenberg e tratado pelo algoritmo QR, recuperando-se os autovetores \cite{numpy_eig,lapack_geev}. A inversa \(N\) pode ser obtida resolvendo \((I-Q)N=I\). O código compara resultados por recorrência, somas de Neumann e métodos espectrais conforme a grandeza. O método das potências e a exponenciação por quadrados sucessivos usam laços explícitos. O segundo reutiliza \(P^{2^j}\) e multiplica apenas as potências correspondentes aos bits não nulos do expoente.
