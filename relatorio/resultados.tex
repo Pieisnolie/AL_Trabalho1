@@ -1,0 +1,299 @@
+\chapter{Resultados}
+\label{cap:resultados}
+\begingroup
+\setlength{\intextsep}{5pt}
+
+\newcommand{\ArqRes}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\FonteRes}[1]{\par\vspace{2pt}{\footnotesize Fonte: #1\par}}
+\newcommand{\FiguraRes}[4]{%
+  \begin{figure}[H]
+    \centering
+    \caption{#1}\label{#2}
+    \includegraphics[width=\linewidth,height=#4,keepaspectratio]{../results/figuras/#3.pdf}
+    \FonteRes{Elaborada a partir de dados do InfoDengue.}
+  \end{figure}%
+}
+
+\section{E1 -- Auditoria da série observada}
+\label{sec:e1}
+
+As séries de 2015 a 2025 dos 78 municípios tiveram 574 semanas válidas por município, sem lacunas nem duplicatas. As contagens por nível somaram o total observado, e os pares de semanas consecutivas, 44\,694 transições. Os 80 hashes SHA-256 conferiram com o manifesto. A auditoria consta em \ArqRes{results/e1_auditoria.csv}.
+
+Cachoeiro de Itapemirim, polo da região Sul, atendeu aos critérios de cinco semanas por nível e 400 transições. Com 573 transições em cada série, as ocupações foram $(373,67,30,104)$ em Cachoeiro e $(308,129,39,98)$ em Serra. Domingos Martins teve duas semanas em laranja. Foram elegíveis 26 municípios.
+
+A Figura~\ref{fig:e1-serra} mostra a persistência do alerta em Serra e as notificações.
+
+\FiguraRes{Nível de alerta e notificações semanais em Serra, 2015--2025}{fig:e1-serra}{fig_e1_serra_serie}{5.75cm}
+
+\input{audit_resultados.tex}
+
+\clearpage
+A Figura~\ref{fig:e1-heatmap} reúne as frações anuais em laranja ou vermelho. As colunas de 2023 e 2024 concentram células escuras e 2021 aparece claro em todos os municípios. Nas cidades de referência, o campo de versão teve 148 valores, de 20/08/2023 a 17/11/2026, inclusive em registros de semanas anteriores. O nível é construído por regras que combinam incidência, clima e transmissão. O campo de versão não discrimina quais regras mudaram.
+
+\FiguraRes{Fração anual de semanas em laranja ou vermelho por município, 2015--2025}{fig:e1-heatmap}{fig_e1_heatmap_es}{19.5cm}
+
+\clearpage
+\section{E2 -- Probabilidades semanais e incerteza}
+\label{sec:e2}
+
+A Tabela~\ref{tab:e2} dá $n_{ij}/\widehat p_{ij}/\mathrm{EP}$, em que $\widehat p_{ij}=n_{ij}/n_i$ e $\mathrm{EP}$ é o erro-padrão. As matrizes são não negativas, com erro máximo de $1{,}12\times10^{-16}$ na soma das linhas. As somas de $C$ foram 573 por cidade de referência e 44\,694 no ES, em acordo com E1.
+
+\begin{table}[H]
+  \centering
+  \caption{Contagem, probabilidade e erro-padrão de cada transição semanal}
+  \label{tab:e2}
+  {\scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{llcccc}
+  \toprule
+  Unidade & Origem & Destino 1 & Destino 2 & Destino 3 & Destino 4 \\
+  \midrule
+  Serra & 1 & $291/0{,}9448/0{,}0130$ & $13/0{,}0422/0{,}0115$ & $3/0{,}0097/0{,}0056$ & $1/0{,}0032/0{,}0032$ \\
+   & 2 & $9/0{,}0703/0{,}0226$ & $109/0{,}8516/0{,}0314$ & $9/0{,}0703/0{,}0226$ & $1/0{,}0078/0{,}0078$ \\
+   & 3 & $1/0{,}0256/0{,}0253$ & $5/0{,}1282/0{,}0535$ & $27/0{,}6923/0{,}0739$ & $6/0{,}1538/0{,}0578$ \\
+   & 4 & $7/0{,}0714/0{,}0260$ & $1/0{,}0102/0{,}0102$ & $0/0{,}0000/0{,}0000$ & $90/0{,}9184/0{,}0277$ \\
+  \addlinespace
+  Cachoeiro & 1 & $351/0{,}9435/0{,}0120$ & $12/0{,}0323/0{,}0092$ & $5/0{,}0134/0{,}0060$ & $4/0{,}0108/0{,}0053$ \\
+   & 2 & $10/0{,}1493/0{,}0435$ & $53/0{,}7910/0{,}0497$ & $3/0{,}0448/0{,}0253$ & $1/0{,}0149/0{,}0148$ \\
+   & 3 & $4/0{,}1333/0{,}0621$ & $1/0{,}0333/0{,}0328$ & $22/0{,}7333/0{,}0807$ & $3/0{,}1000/0{,}0548$ \\
+   & 4 & $8/0{,}0769/0{,}0261$ & $0/0{,}0000/0{,}0000$ & $0/0{,}0000/0{,}0000$ & $96/0{,}9231/0{,}0261$ \\
+  \addlinespace
+  ES & 1 & $33\,475/0{,}9674/0{,}0010$ & $795/0{,}0230/0{,}0008$ & $89/0{,}0026/0{,}0003$ & $245/0{,}0071/0{,}0005$ \\
+   & 2 & $657/0{,}1508/0{,}0054$ & $3\,359/0{,}7711/0{,}0064$ & $100/0{,}0230/0{,}0023$ & $240/0{,}0551/0{,}0035$ \\
+   & 3 & $50/0{,}1092/0{,}0146$ & $58/0{,}1266/0{,}0155$ & $269/0{,}5873/0{,}0230$ & $81/0{,}1769/0{,}0178$ \\
+   & 4 & $421/0{,}0798/0{,}0037$ & $145/0{,}0275/0{,}0023$ & $0/0{,}0000/0{,}0000$ & $4\,710/0{,}8927/0{,}0043$ \\
+  \bottomrule
+  \end{tabular}}
+  \FonteRes{Elaborada a partir de dados do InfoDengue. Arquivo \ArqRes{e2_matrizes_transicao.csv}.}
+\end{table}
+
+A Figura~\ref{fig:e2-map} destaca a persistência. No ES, o salto de vermelho para verde foi mais provável que o inverso ($7{,}98\%$ e $0{,}71\%$). Em Cachoeiro, o erro-padrão de $\widehat p_{33}$ foi $0{,}081$ com apenas 30 origens em laranja.
+
+\FiguraRes{Mapas de calor das matrizes de transição estimadas}{fig:e2-map}{fig_e2_matrizes_calor}{4.9cm}
+
+O salto de vermelho para laranja teve contagem zero nas três unidades. O erro-padrão nulo resulta de substituir $\widehat p=0$ na fórmula. Com Laplace ($\alpha=0{,}5$), esse salto recebe $0{,}005$ em Serra. As variações em norma $1$ de $\pi$ foram $0{,}007918$, $0{,}011665$ e $0{,}000187$ para Serra, Cachoeiro e ES (\ArqRes{resumo_etapas.json}). Suavizar um zero é defensável quando as regras admitem a transição.
+
+\clearpage
+\section{E3 -- Distribuição estacionária}
+\label{sec:e3}
+
+Calculou-se $\pi$ por sistema linear normalizado, por iteração e por autovetor de $\widehat P^\top$ para $\lambda=1$. A Tabela~\ref{tab:e3} dá $\pi$ e a frequência empírica. O desacordo máximo foi $9{,}04\times10^{-12}$ e o resíduo máximo, $6{,}94\times10^{-17}$, em norma $1$. Nas três unidades, a primeira potência positiva foi $\widehat P^2$, abaixo do limite de Wielandt, $10$, implicando comunicação e aperiodicidade.
+
+\begin{table}[H]
+  \centering
+  \caption{Ocupação estacionária e empírica dos quatro níveis, em porcentagem}
+  \label{tab:e3}
+  {\small
+  \begin{tabular}{lrrrr}
+  \toprule
+  Unidade & Nível 1 & Nível 2 & Nível 3 & Nível 4 \\
+  \midrule
+  Serra & $53{,}75/53{,}66$ & $22{,}34/22{,}47$ & $6{,}81/6{,}79$ & $17{,}10/17{,}07$ \\
+  Cachoeiro & $65{,}81/64{,}98$ & $10{,}98/11{,}67$ & $5{,}16/5{,}23$ & $18{,}04/18{,}12$ \\
+  ES & $77{,}41/77{,}43$ & $9{,}76/9{,}76$ & $1{,}03/1{,}02$ & $11{,}81/11{,}78$ \\
+  \bottomrule
+  \end{tabular}}
+  \FonteRes{Elaborada a partir de dados do InfoDengue. Arquivo \ArqRes{e3_distribuicao_estacionaria.csv}.}
+\end{table}
+
+A $10^{-12}$, as partidas de $e_1$, $e_4$ e da uniforme exigiram $(204,205,201)$ iterações em Serra, $(238,250,236)$ em Cachoeiro e $(203,216,209)$ no ES. Cachoeiro convergiu mais lentamente e teve maior $|\lambda_2|$. $\pi$ depende da matriz fixa e a frequência, da janela.
+
+\section{E4 -- Duração da memória do estado inicial}
+\label{sec:e4}
+
+A Tabela~\ref{tab:e4} traz $\Delta_{52}$, discrepância em norma $1$ entre quadrados sucessivos e diagonalização. Os erros de traço e determinante ficaram abaixo de $9\times10^{-16}$. A Figura~\ref{fig:e4-conv} usa multiplicação repetida e a referência $C|\lambda_2|^n$.
+
+\begin{table}[H]
+  \centering
+  \caption{Espectro, meia-vida em semanas e estabilidade do cálculo de potências}
+  \label{tab:e4}
+  {\scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llrrrr}
+  \toprule
+  Unidade & Autovalores, além de $1$ & $|\lambda_2|$ & Meia-vida & $\kappa_1(V)$ & $\Delta_{52}$ \\
+  \midrule
+  Serra & $0{,}879110\pm0{,}022893\,\mathrm{i}$ e $0{,}648824$ & $0{,}8794$ & $5{,}39$ & $6{,}08$ & $3{,}05\times10^{-14}$ \\
+  Cachoeiro & $0{,}901257$, $0{,}774878$ e $0{,}714869$ & $0{,}9013$ & $6{,}67$ & $6{,}08$ & $6{,}47\times10^{-15}$ \\
+  ES & $0{,}885841$, $0{,}758673$ e $0{,}574037$ & $0{,}8858$ & $5{,}72$ & $6{,}40$ & $6{,}58\times10^{-14}$ \\
+  \bottomrule
+  \end{tabular}}
+  \FonteRes{Elaborada a partir de dados do InfoDengue. Arquivo \ArqRes{e4_espectro_convergencia.csv}.}
+\end{table}
+
+A meia-vida mede quando a componente mais lenta cai à metade. O par complexo de Serra admite oscilações amortecidas. Os $\kappa_1(V)$ moderados limitaram a amplificação de erros.
+
+\FiguraRes{Convergência ao equilíbrio por nível de partida, em escala logarítmica}{fig:e4-conv}{fig_e4_convergencia_espectral}{4.45cm}
+
+\clearpage
+\section{E5 -- Permanência e primeira passagem}
+\label{sec:e5}
+
+A Tabela~\ref{tab:e5-run} compara $1/(1-\widehat p_{ii})$ com a média observada, excluídas corridas nos limites da série ou de trechos contíguos. A Figura~\ref{fig:e5-run} compara durações em vermelho com a lei geométrica.
+
+\begin{table}[H]
+  \centering
+  \caption{Permanência teórica e observada por nível, em semanas}
+  \label{tab:e5-run}
+  {\small
+  \begin{tabular}{lrrrr}
+  \toprule
+  Unidade & Nível 1 & Nível 2 & Nível 3 & Nível 4 \\
+  \midrule
+  Serra & $18{,}12/18{,}12$ & $6{,}74/6{,}50$ & $3{,}25/3{,}25$ & $12{,}25/12{,}25$ \\
+  Cachoeiro & $17{,}71/15{,}48$ & $4{,}79/4{,}15$ & $3{,}75/3{,}75$ & $13{,}00/13{,}00$ \\
+  ES & $30{,}65/27{,}58$ & $4{,}37/4{,}28$ & $2{,}42/2{,}42$ & $9{,}32/9{,}32$ \\
+  \bottomrule
+  \end{tabular}}
+  \FonteRes{Elaborada a partir de dados do InfoDengue. Arquivo \ArqRes{e5_permanencia_corridas.csv}.}
+\end{table}
+
+\FiguraRes{Duração de corridas completas no nível 4 e distribuição geométrica estimada}{fig:e5-run}{fig_e5_duracao_nivel4}{4.8cm}
+
+As médias em vermelho coincidem porque $\widehat p_{44}$ foi ajustado àquelas corridas completas. Para examinar a hipótese de saída com probabilidade constante, compara-se a forma do histograma. Houve oito corridas por cidade.
+
+Para obter $M$, resolveram-se quatro sistemas $3\times3$ e aplicou-se a fórmula com $Z=(I-\widehat P+\mathbf 1\pi)^{-1}$. A maior diferença entre entradas foi $2{,}71\times10^{-13}$ semana. A diagonal satisfez $m_{jj}=1/\pi_j$ com erro de até $5{,}33\times10^{-14}$ semana. As três matrizes completas estão em \ArqRes{e5_primeira_passagem.csv}.
+
+A Tabela~\ref{tab:e5-mfpt} compara estimativas com tempos desde cada semana na origem até a primeira visita ao destino. Várias origens podem compartilhar o destino, e tempos censurados foram excluídos. A maior discrepância foi de verde para vermelho no ES. A espera média de $60{,}83$ semanas em Serra indica uma escala de planejamento sob a matriz fixa.
+
+\begin{table}[H]
+  \centering
+  \caption{Tempo de primeira passagem previsto e observado, em semanas}
+  \label{tab:e5-mfpt}
+  {\small
+  \begin{tabular}{lrrrr}
+  \toprule
+  Unidade & $m_{14}$ & Observado ($n$) & $m_{41}$ & Observado ($n$) \\
+  \midrule
+  Serra & $60{,}83$ & $65{,}37$ (245) & $14{,}18$ & $11{,}12$ (98) \\
+  Cachoeiro & $59{,}06$ & $58{,}09$ (325) & $13{,}00$ & $11{,}31$ (104) \\
+  ES & $73{,}94$ & $106{,}71$ (30\,882) & $11{,}40$ & $11{,}07$ (5\,274) \\
+  \bottomrule
+  \end{tabular}}
+  \FonteRes{Elaborada a partir de dados do InfoDengue. Arquivo \ArqRes{resumo_etapas.json}, etapa 5.}
+\end{table}
+
+\clearpage
+\section{E6 -- Escalada a vermelho antes do retorno ao verde}
+\label{sec:e6}
+
+Com o vermelho absorvente, calcularam-se $N=(I-Q)^{-1}$, $t=N\mathbf 1$ e o desvio-padrão. A primeira linha de $N$ em Serra, $(40{,}318;15{,}657;4{,}854)$, dá as visitas esperadas aos níveis 1 a 3 e soma $60{,}83$ semanas, em acordo com E5. A Tabela~\ref{tab:e6-tempo} mostra tempos com desvios-padrão próximos das médias.
+
+\begin{table}[H]
+  \centering
+  \caption{Média e desvio-padrão do tempo até o primeiro vermelho, em semanas}
+  \label{tab:e6-tempo}
+  {\small
+  \begin{tabular}{lrrr}
+  \toprule
+  Unidade & De verde & De amarelo & De laranja \\
+  \midrule
+  Serra & $60{,}83/54{,}45$ & $49{,}20/52{,}60$ & $28{,}82/45{,}50$ \\
+  Cachoeiro & $59{,}06/56{,}87$ & $55{,}59/56{,}48$ & $40{,}23/53{,}16$ \\
+  ES & $73{,}94/71{,}40$ & $57{,}05/68{,}90$ & $39{,}49/62{,}29$ \\
+  \bottomrule
+  \end{tabular}}
+  \FonteRes{Elaborada a partir de dados do InfoDengue. Arquivo \ArqRes{e6_tempo_ate_vermelho.csv}.}
+\end{table}
+
+Com verde e vermelho absorventes, calculou-se $B=NR$. As linhas somaram $1$ com erro de até $4{,}45\times10^{-16}$. A Tabela~\ref{tab:e6-escalada} compara $B_{24}$ com a proporção observada após sair do verde para o amarelo até atingir um dos extremos. O intervalo binomial exato de 95\% incluiu $B_{24}$ nas três unidades. Cada cidade teve 12 episódios completos.
+
+\begin{table}[H]
+  \centering
+  \caption{Escalada para vermelho antes de verde, em porcentagem}
+  \label{tab:e6-escalada}
+  {\scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrrr}
+  \toprule
+  Unidade & $B_{24}$ & $B_{34}$ & Vermelho/completos & Observado & IC 95\% \\
+  \midrule
+  Serra & $36{,}07$ & $65{,}03$ & 4/12 & $33{,}33$ & $[9{,}92\,;\;65{,}11]$ \\
+  Cachoeiro & $15{,}60$ & $39{,}45$ & 3/12 & $25{,}00$ & $[5{,}49\,;\;57{,}19]$ \\
+  ES & $29{,}27$ & $51{,}84$ & 208/783 & $26{,}56$ & $[23{,}50\,;\;29{,}81]$ \\
+  \bottomrule
+  \end{tabular}}
+  \FonteRes{Elaborada a partir de dados do InfoDengue. Arquivo \ArqRes{e6_probabilidade_escalada.csv}.}
+\end{table}
+
+A Figura~\ref{fig:e6-neumann} compara a inversa com a soma de Neumann. Em Serra, com $K=250$, o erro em norma $1$ foi $0{,}808$ com só o vermelho absorvente e $1{,}32\times10^{-11}$ com os dois extremos. Em $K=3\,000$, o erro máximo foi inferior a $4{,}34\times10^{-13}$. A probabilidade de escalada fornece um sinal para a vigilância, que também depende das notificações locais.
+
+\FiguraRes{Erro da soma parcial de Neumann nos dois esquemas de absorção}{fig:e6-neumann}{fig_e6_neumann_absorcao}{5.6cm}
+
+\clearpage
+\section{E7 -- Previsão fora da amostra}
+\label{sec:e7}
+
+Estimou-se $\widehat P_{\mathrm{treino}}$ com 416 transições de 2015 a 2022 em cada cidade. Avaliaram-se $e_{X_t}\widehat P_{\mathrm{treino}}^h$, a persistência $e_{X_t}$ e a climatologia $\pi_{\mathrm{treino}}$ nos mesmos pares de 2023 a 2025, excluídos do treino. As previsões somaram $1$ a $10^{-12}$. A Tabela~\ref{tab:e7-scores} traz Brier e perda logarítmica, com piso de $10^{-6}$ na probabilidade do nível observado.
+
+\begin{table}[H]
+  \centering
+  \caption{Brier e perda logarítmica por horizonte e método no período de teste}
+  \label{tab:e7-scores}
+  {\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrrr}
+  \toprule
+  Unidade & $h$ & $n$ & Markov & Persistência & Climatologia \\
+  \midrule
+  Serra & 1 & 156 & $0{,}1672/0{,}4380$ & $0{,}1795/1{,}2399$ & $0{,}6795/1{,}3082$ \\
+   & 4 & 153 & $0{,}3823/0{,}7330$ & $0{,}5359/3{,}7022$ & $0{,}6674/1{,}2742$ \\
+   & 8 & 149 & $0{,}5262/0{,}9901$ & $0{,}8859/6{,}1196$ & $0{,}6562/1{,}2575$ \\
+  \addlinespace
+  Cachoeiro & 1 & 156 & $0{,}1624/0{,}3750$ & $0{,}1667/1{,}1513$ & $0{,}4839/1{,}0059$ \\
+   & 4 & 153 & $0{,}3712/0{,}7412$ & $0{,}4706/3{,}2507$ & $0{,}4675/0{,}9677$ \\
+   & 8 & 149 & $0{,}4499/0{,}8639$ & $0{,}6980/4{,}8215$ & $0{,}4445/0{,}9122$ \\
+  \bottomrule
+  \end{tabular}}
+  \FonteRes{Elaborada a partir de dados do InfoDengue. Arquivo \ArqRes{e7_avaliacao_previsoes.csv}.}
+\end{table}
+
+Markov teve as duas menores perdas nos três horizontes de Serra e em $h=1$ e $h=4$ de Cachoeiro. Em Cachoeiro, com $h=8$, a climatologia obteve Brier $0{,}4445$ ante $0{,}4499$ de Markov. Oito semanas excedem as meias-vidas de E4 para ambos os municípios, o que ajuda a entender a perda de contraste entre partidas.
+
+Na Figura~\ref{fig:e7-prev}, o primeiro vermelho de 2024 em Serra, na SE 8, recebeu previsão de $40{,}91\%$, com origem em laranja. A partir da SE 22, o alerta voltou a verde, mas a previsão de vermelho permaneceu em $65{,}50\%$ por quatro semanas, enquanto o estado de origem ainda era vermelho.
+
+\FiguraRes{Previsão de vermelho a quatro semanas e nível observado em 2024}{fig:e7-prev}{fig_e7_previsao_2024}{7.55cm}
+
+\clearpage
+\section{E8 -- Sazonalidade, ordem e diferenças municipais}
+\label{sec:e8}
+
+Estimaram-se $\widehat P_A$ e $\widehat P_B$ com 22\,308 e 22\,386 transições no ES, separadas pelo semestre da semana de origem. O teste deu $G^2=180{,}108$, acima do quantil de 95\%, $19{,}675$. A soma direta e as tabelas de contingência diferiram em $3{,}47\times10^{-12}$. Separar semestres acrescenta $c_i-1$ parâmetros por linha, perfazendo 11 graus de liberdade para suportes $(4,4,4,3)$. Em $A=\widehat P_A^{26}\widehat P_B^{26}$, os vetores-linha seguem a ordem cronológica. A estacionária no início é $(0{,}85514;\allowbreak 0{,}08966;\allowbreak 0{,}00975;\allowbreak 0{,}04545)$. O vermelho ocupa $4{,}55\%$ no início, $17{,}50\%$ após 26 semanas e $10{,}41\%$ em média no ciclo, ante $11{,}81\%$ no modelo homogêneo.
+
+Em Serra, as duas ordens foram ajustadas aos mesmos 572 trios. As 16 linhas foram estocásticas e só permitiram $(i,j)\to(j,k)$. O par não observado $(4,3)$ recebeu as probabilidades de saída do nível 3 na primeira ordem. Com três parâmetros livres por linha, os BICs foram $502{,}39$ ($\ell=-213{,}10$, $k=12$) e $692{,}44$ ($\ell=-193{,}84$, $k=48$). A segunda ordem teve BIC $673{,}40$ contando apenas as linhas observadas. Iteração e autovetor diferiram em $6{,}81\times10^{-12}$. A marginal em $X_t$ é $(0{,}53846;\allowbreak 0{,}22203;\allowbreak 0{,}06818;\allowbreak 0{,}17133)$.
+
+O teste rejeitou a homogeneidade no ES e o BIC favoreceu ordem 1 em Serra. As regras de semanas consecutivas podem gerar memória. Entre os 26 elegíveis, a correlação entre população e $\pi_4$ foi $0{,}805$ (Spearman, Figura~\ref{fig:e8-pop}). Poucas observações em um estado podem alterar a posição na Tabela~\ref{tab:e8-ranking}.
+
+\begin{figure}[H]
+  \centering
+  \caption{Ocupação estacionária do nível 4 e população municipal}
+  \label{fig:e8-pop}
+  \includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../results/figuras/fig_e8_pi4_populacao.pdf}
+  \FonteRes{Elaborada a partir de dados do InfoDengue e do Censo 2022 do IBGE.}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Municípios com maior ocupação estacionária do nível 4 entre os elegíveis}
+  \label{tab:e8-ranking}
+  {\scriptsize
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{rlrrrr}
+  \toprule
+  Posição & Município & $\pi_4$ (\%) & $|\lambda_2|$ & $m_{14}$ (semanas) & Transições \\
+  \midrule
+  1 & Linhares & $41{,}01$ & $0{,}9071$ & $28{,}78$ & 573 \\
+  2 & São Mateus & $28{,}70$ & $0{,}9041$ & $38{,}87$ & 573 \\
+  3 & Viana & $24{,}75$ & $0{,}8977$ & $42{,}18$ & 573 \\
+  4 & Colatina & $22{,}04$ & $0{,}8624$ & $35{,}80$ & 573 \\
+  5 & Cariacica & $20{,}94$ & $0{,}8688$ & $36{,}99$ & 573 \\
+  6 & Vila Velha & $20{,}42$ & $0{,}8811$ & $45{,}33$ & 573 \\
+  7 & Aracruz & $19{,}72$ & $0{,}8245$ & $32{,}67$ & 573 \\
+  8 & Barra de São Francisco & $19{,}37$ & $0{,}8855$ & $47{,}29$ & 573 \\
+  9 & Cachoeiro de Itapemirim & $18{,}04$ & $0{,}9013$ & $59{,}06$ & 573 \\
+  10 & Serra & $17{,}10$ & $0{,}8794$ & $60{,}83$ & 573 \\
+  \bottomrule
+  \end{tabular}}
+  \FonteRes{Elaborada a partir de dados do InfoDengue. Arquivo \ArqRes{e8_top10_pi4.csv}.}
+\end{table}
+\endgroup
