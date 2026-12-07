@@ -1,0 +1,79 @@
+\begin{apendicesenv}
+\partapendices
+\chapter{Comandos e artefatos}\label{ap:artefatos}
+
+O comando \texttt{python run\_all.py} chama as etapas abaixo em sequência. As tabelas estão em \texttt{results/tabelas/} e as figuras em \texttt{results/figuras/}. O arquivo \texttt{results/resumo\_etapas.json} reúne as verificações e os resultados numéricos por etapa.
+
+\begin{table}[H]
+\centering\small
+\caption{Origem dos artefatos analíticos e do relatório}
+\begin{tabular}{p{3.2cm}p{11.1cm}}
+\toprule
+Módulo ou comando & Artefatos e resultados \\
+\midrule
+\texttt{src/etapa1.py} & Auditoria de 78 municípios, tabelas dos Canais 2 e 3, série de Serra e mapa de calor municipal por ano. \\
+\texttt{src/etapa2.py} & Matrizes de contagem e probabilidade, erros-padrão, suavização e mapas de calor. \\
+\texttt{src/etapa3.py} & Distribuições estacionárias, frequências, iterações, resíduos e índice de primitividade. \\
+\texttt{src/etapa4.py} & Tabela espectral, meia-vida, comparação de potências e figura de convergência. \\
+\texttt{src/etapa5.py} & Tabelas de permanência e primeira passagem e histograma de duração no nível 4. \\
+\texttt{src/etapa6.py} & Tabelas de tempo até o vermelho, escalada e Neumann, com figura de convergência. \\
+\texttt{src/etapa7.py} & Tabela de avaliação preditiva e série/figura de previsões com quatro semanas de antecedência. \\
+\texttt{src/etapa8.py} & Matrizes sazonais, cadeia de segunda ordem, municípios elegíveis, ranking e gráfico por população. \\
+\texttt{python -m pytest} & Testes da matriz de referência, do calendário, da concordância numérica e das propriedades algébricas. \\
+Gerador do relatório & \texttt{python relatorio/gerar\_relatorio.py} compila o texto, as tabelas e as figuras na classe \texttt{ifes8}. \\
+\bottomrule
+\end{tabular}
+\par\footnotesize Fonte: organização dos arquivos de código e das saídas.
+\end{table}
+
+Os dados originais da API permanecem em \texttt{data/raw/}. O manifesto \texttt{data/MANIFEST.txt} registra os hashes dos arquivos. A evidência das conferências externas fica na pasta \texttt{data/}.
+
+\clearpage
+\section{Discrepâncias das conferências adicionais}
+
+A Tabela~\ref{tab:discrepancias} apresenta a maior diferença de cada conferência nas unidades e horizontes avaliados. São diferenças numéricas entre métodos aplicados aos mesmos dados. Elas medem reprodutibilidade do cálculo e têm interpretação distinta da diferença entre os números publicados por fontes epidemiológicas.
+
+\begin{table}[H]
+\centering\small
+\caption{Diferenças máximas das verificações numéricas acrescentadas}
+\label{tab:discrepancias}
+\begin{tabular}{p{10.4cm}r}
+\toprule
+Grandeza e medida de discrepância & Máximo \\
+\midrule
+E4: maior distância entre autovalores emparelhados & \(4{,}95\times 10^{-13}\) \\
+E6: \(N\) com um absorvente, norma matricial 1 & \(4{,}33\times 10^{-13}\) \\
+E6: \(N\) com dois absorventes, norma matricial 1 & \(1{,}07\times 10^{-14}\) \\
+E6: vetor dos tempos médios, norma 1 & \(7{,}74\times 10^{-13}\) \\
+E6: vetor das variâncias, norma 1 & \(2{,}00\times 10^{-11}\) \\
+E6: \(B\), norma matricial 1 & \(8{,}88\times 10^{-16}\) \\
+E7: potências nos horizontes 1, 4 e 8, norma matricial 1 & \(2{,}22\times 10^{-16}\) \\
+E8: produto anual, norma matricial 1 & \(3{,}00\times 10^{-15}\) \\
+E8: estacionária anual, norma 1 & \(3{,}37\times 10^{-16}\) \\
+\bottomrule
+\end{tabular}
+\par\footnotesize Fonte: cálculos reproduzidos em \texttt{results/resumo\_etapas.json}.
+\end{table}
+
+\chapter{Contribuição de cada integrante}\label{ap:contribuicoes}
+
+A Tabela~\ref{tab:contribuicoes} resume a divisão das tarefas no código, nos testes e na redação do relatório. Cada parte foi desenvolvida em \textit{branch} própria e integrada na \texttt{main} após conferência.
+
+\begin{table}[H]
+\centering\small
+\caption{Divisão das tarefas no repositório e no relatório}
+\label{tab:contribuicoes}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.1cm}}
+\toprule
+Integrante & Código, dados e testes & Relatório e documentação \\
+\midrule
+Bernardo Simão Rosa \newline (20212bsi0197) & Estrutura inicial, dependências, coleta (\texttt{src/download.py}), dados congelados e hashes SHA-256, ajuste de \texttt{.gitattributes}, Etapas 1, 2, 5 e 6 (\texttt{etapa1.py}, \texttt{etapa2.py}, \texttt{etapa5.py}, \texttt{etapa6.py}) e pipeline \texttt{run\_all.py}. & Documentação no \texttt{README.md}, Introdução, Fundamentação teórica, Dados e método, Discussão, Conclusão e compilação do PDF. \\
+\addlinespace[5pt]
+Dominic Michael Cassidy \newline (20222bsi0180) & Criação do repositório, núcleo matemático (\texttt{src/markov.py}), utilitários gráficos (\texttt{src/plot\_utils.py}), testes em \texttt{tests/test\_markov.py} e Etapas 3, 4, 7 e 8 (\texttt{etapa3.py}, \texttt{etapa4.py}, \texttt{etapa7.py}, \texttt{etapa8.py}). & Configuração do template \texttt{ifes8}, bibliografia (\texttt{referencias.bib}), script \texttt{gerar\_relatorio.py}, capítulo de Resultados (\texttt{resultados.tex}, \texttt{audit\_resultados.tex}) e apêndices. \\
+\bottomrule
+\end{tabular}
+\par\footnotesize Fonte: histórico de \textit{commits} do repositório \texttt{Pieisnolie/AL\_Trabalho1}.
+\end{table}
+
+A revisão dos \textit{Pull Requests}, os testes de execução offline e a conferência final do texto e dos números foram feitos em conjunto.
+\end{apendicesenv}

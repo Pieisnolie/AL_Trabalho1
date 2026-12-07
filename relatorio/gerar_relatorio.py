@@ -18,7 +18,7 @@ def main() -> None:
         parser.exit(2, "Tectonic ou latexmk não encontrado. Use --engine com o caminho do executável.\n")
 
     report = Path(__file__).resolve().parent
-    target = report / "AL-2026-2-TemaA.pdf"
+    target = report / "AL-2026-2-TemaA-20212bsi0197-20222bsi0180.pdf"
     named_engine = shutil.which(engine)
     engine_path = Path(named_engine or engine).resolve()
     with TemporaryDirectory(prefix="al-temaa-tex-") as workspace:
