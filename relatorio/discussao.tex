@@ -1,0 +1,26 @@
+\chapter{Discussão}\label{ch:discussao}
+
+\section{Modelo de um indicador}
+
+As regras do InfoDengue combinam sinais de atividade viral, receptividade climática e incidência em relação ao histórico. A descrição pública do nível laranja inclui crescimento sustentado por pelo menos duas semanas \cite{infodengue_metodo}. Codeço e colaboradores descrevem o sistema como uma ferramenta de vigilância, com regras que sintetizam informação epidemiológica \cite{codeco2018}. Isso ajuda a entender por que a cor atual pode carregar informação de várias semanas. Mudanças de regra e revisões do histórico também mudam a interpretação de uma transição.
+
+O teste sazonal no agregado produz \(G^2\) de cerca de 180,11 com 11 graus de liberdade, evidência contra a homogeneidade dos dois semestres sob as hipóteses do teste. Em Serra, a segunda ordem melhora a log-verossimilhança, mas seu BIC é maior, mesmo contando apenas os pares visitados. A evidência favorece a primeira ordem como resumo parcimonioso para essa amostra. O teste sazonal e a comparação de ordens tratam de hipóteses distintas. A rejeição da primeira não implica que a segunda ordem seja a melhor forma de modelar o calendário.
+
+\section{Decisão sob incerteza}
+
+Em Serra, a probabilidade estimada de escalar do amarelo ao vermelho antes de voltar ao verde é 36,07\%. Nos episódios completos iniciados na passagem de verde para amarelo observaram-se 4 escaladas em 12, com ampla incerteza. No horizonte de quatro semanas, o Brier do modelo é 0,382, contra 0,536 da persistência e 0,667 da climatologia. No horizonte de oito semanas, o Brier do modelo chega a 0,526, coerente com a perda de informação ao ampliar o horizonte.
+
+Essas probabilidades podem informar a preparação de inspeções, equipes e comunicação, considerando recursos disponíveis e custos dos erros. Um limiar baixo tende a aumentar alertas que não se realizam. Um limiar alto pode atrasar ações. A comparação por Brier dá peso à qualidade da distribuição como um todo, e o escore logarítmico penaliza previsões confiantes que erram. Ambos são médias e podem esconder falhas em fases específicas do calendário. Em uma aplicação operacional, a calibração deve ser reavaliada por horizonte e em dados arquivados conforme estavam disponíveis na data de cada previsão.
+
+\clearpage
+\section{Dados públicos e reprodutibilidade}
+
+Em Serra, o boletim regional registrou 26.886 notificações em 2023, frente a 25.936 no arquivo da API. A diferença de 950 casos é pequena em relação à escala do total, mas relevante para quem precisa citar a origem ou comparar séries. A própria tabela da Sesa apresenta uma diferença de duas unidades entre o total impresso e a soma dos subtotais da linha. Foram preservados o total publicado e a discrepância. Já as dez semanas sorteadas para cada município apresentaram concordância entre tabela pública e série congelada, dentro do recorte verificado.
+
+Em janeiro de 2026, a Sesa comunicou a transição dos boletins semanais estaduais para um painel interativo \cite{sesa2026painel}. A atualização contínua melhora a disponibilidade dos dados e exige cuidados para preservar versões comparáveis. Em um sistema de informação para vigilância, é útil conservar instantâneos versionados, data de extração, calendário, definições dos campos e rodadas de cálculo. Os hashes permitem verificar que uma reprodução usou os arquivos esperados. A evidência congelada de consulta documenta de onde vieram as informações de conferência.
+
+\section{Desigualdade territorial e limites}
+
+Entre os 78 municípios, 26 atingiram os critérios de elegibilidade. A correlação de Spearman de cerca de 0,805 entre população e proporção estacionária no vermelho descreve esse subconjunto, com seleção por frequência dos níveis e sem controle de fatores como clima ou acesso à notificação. Não se pode deduzir causalidade a partir dela. Municípios de menor porte podem ter poucas observações por linha de \(P\), deixando o ranking sensível a uma pequena quantidade de transições. Subnotificação, acesso desigual aos serviços e atrasos de digitação podem alterar o indicador observado.
+
+No registro divulgado pela Anvisa em dezembro de 2025, a Butantan-DV foi indicada para 12 a 59 anos. A disponibilidade e os públicos prioritários no SUS dependeram de decisões distintas de implementação. Em junho de 2026, o Ministério da Saúde anunciou a descontinuação temporária da estratégia com esse imunizante e atualizou seu comunicado em outubro. A reportagem da Agência Brasil documentou o anúncio e as justificativas apresentadas naquele dia \cite{anvisa_registro,ms2026,verd2026}. As estimativas deste trabalho descrevem alertas de 2015--2025 e não medem cobertura, efetividade vacinal ou risco por faixa etária.
