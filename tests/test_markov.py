@@ -156,6 +156,11 @@ def test_hand_crafted_series_with_gap_duplicate_and_se53():
     assert audit.valid_transitions == 4
     assert np.array_equal(C, expected_C)
 
+    P_hat, _ = markov.estimate_transition_matrix(C, alpha=0.0)
+    P_laplace, _ = markov.estimate_transition_matrix(C, alpha=0.5)
+    assert markov.is_stochastic(P_hat, tol=1e-14)
+    assert markov.is_stochastic(P_laplace, tol=1e-14)
+
 
 def test_g2_two_independent_methods_agree():
     C_A = np.array([[120, 15, 2, 0], [18, 45, 9, 1], [3, 8, 25, 6], [0, 2, 9, 35]])
