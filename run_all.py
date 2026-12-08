@@ -23,6 +23,7 @@ if str(ROOT) not in sys.path:
 from src import etapa1, etapa2, etapa3, etapa4, etapa5, etapa6, etapa7, etapa8  # noqa: E402
 
 
+# [IA] Google Gemini (Carbon) – 2026-11-18 – Orquestração offline com bloqueio de rede e auditoria consolidada
 def _disable_network() -> None:
     """Garante estruturalmente que run_all.py não realiza nenhuma chamada de rede."""
 
@@ -88,6 +89,7 @@ def verify_existing() -> None:
     ok_hash, _ = etapa1.verify_manifest_hashes(ROOT)
     assert ok_hash, "Manifesto SHA-256 inválido!"
     print("RUN_ALL_VERIFIED_OK")
+# [/IA]
 
 
 if __name__ == "__main__":

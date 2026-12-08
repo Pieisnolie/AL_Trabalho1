@@ -30,6 +30,7 @@ if str(ROOT) not in sys.path:
 from src import etapa1, markov, plot_utils  # noqa: E402
 
 
+# [IA] Google Gemini (Carbon) e OpenAI Codex (GPT-6.2 Sol) – 2026-11-18/19 – Sazonalidade G^2, conferência do produto anual, cadeia de 2ª ordem (16 estados) e panorama municipal E8
 def run(root: pathlib.Path = ROOT) -> dict[str, Any]:
     plot_utils.setup_bw_style()
     raw_dir = root / "data" / "raw"
@@ -304,6 +305,7 @@ def run(root: pathlib.Path = ROOT) -> dict[str, Any]:
             "cachoeiro_rank": int(sub_cach["ranking_pi4"]),
         },
     }
+# [/IA]
 
 
 if __name__ == "__main__":

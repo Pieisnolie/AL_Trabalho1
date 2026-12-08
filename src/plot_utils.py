@@ -8,6 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
+# [IA] Google Gemini (Carbon) – 2026-11-18 – Configuração gráfica acadêmica em escala de cinza (300 DPI)
 def setup_bw_style() -> None:
     plt.rcParams.update(
         {
@@ -39,3 +40,4 @@ def save_figure(fig: plt.Figure, fig_dir: pathlib.Path, stem: str) -> tuple[str,
     fig.savefig(pdf_path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     return str(png_path), str(pdf_path)
+# [/IA]

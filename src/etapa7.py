@@ -27,6 +27,7 @@ if str(ROOT) not in sys.path:
 from src import etapa1, markov, plot_utils  # noqa: E402
 
 
+# [IA] Google Gemini (Carbon) e OpenAI Codex (GPT-6.2 Sol) – 2026-11-18/19 – Validação fora da amostra 2023–2025, conferência de separação/potências, Brier/Log Score e gráfico E7
 def evaluate_municipality_forecast(df_raw: pd.DataFrame) -> dict[str, Any]:
     # Separação temporal estrita:
     # Treino: semanas 2015–2022 (nenhuma transição cruza para 2023)
@@ -251,6 +252,7 @@ def run(root: pathlib.Path = ROOT) -> dict[str, Any]:
         "serra": {k: v for k, v in res_serra.items() if k != "series_2024_h4"},
         "cachoeiro": {k: v for k, v in res_cach.items() if k != "series_2024_h4"},
     }
+# [/IA]
 
 
 if __name__ == "__main__":

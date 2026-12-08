@@ -27,6 +27,7 @@ if str(ROOT) not in sys.path:
 from src import etapa1, markov, plot_utils  # noqa: E402
 
 
+# [IA] Google Gemini (Carbon) – 2026-11-18 – Estimação MLE, erros-padrão, suavização de Laplace e mapas de calor E2
 def load_three_count_matrices(root: pathlib.Path = ROOT) -> dict[str, np.ndarray]:
     raw_dir = root / "data" / "raw"
     municipios = json.loads((raw_dir / "ibge_municipios_es.json").read_text(encoding="utf-8"))
@@ -157,6 +158,7 @@ def run(root: pathlib.Path = ROOT) -> dict[str, Any]:
 
     summary["all_checks_passed"] = bool(all_ok)
     return summary
+# [/IA]
 
 
 if __name__ == "__main__":

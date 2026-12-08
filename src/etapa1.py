@@ -30,6 +30,7 @@ FIRST_TRY_CODE = "3201902"  # Domingos Martins (Região Serrana — avaliado pri
 PORTAL_LEVELS = {"verde": 1, "amarelo": 2, "laranja": 3, "vermelho": 4}
 
 
+# [IA] Google Gemini (Carbon) – 2026-11-18 – Leitura do Censo 2022 e verificação de integridade SHA-256
 def load_censo2022_pop(raw_dir: pathlib.Path) -> dict[str, int]:
     data = json.loads((raw_dir / "ibge_censo2022_pop_es.json").read_text(encoding="utf-8"))
     series = data[0]["resultados"][0]["series"]
@@ -50,8 +51,10 @@ def verify_manifest_hashes(root: pathlib.Path) -> tuple[bool, int]:
         if actual != info["sha256"]:
             return False, len(files)
     return True, len(files)
+# [/IA]
 
 
+# [IA] Google Gemini (Carbon), OpenAI Codex (GPT-6.2 Sol) e Astra – 2026-11-18/19 e 2026-12-07 – Auditoria dos 78 municípios (incl. versoes_modelo), conciliação offline Canais 2/3 e gráficos E1
 def carregar_snapshot(root: pathlib.Path, nome: str) -> dict[str, Any]:
     path = root / "data" / nome
     if path.exists():
@@ -366,6 +369,7 @@ def run(root: pathlib.Path = ROOT) -> dict[str, Any]:
         "serra_2024_casos_api": anuais[2024]["serra_casos_api"],
         "serra_2024_casprov_api": anuais[2024]["serra_casprov_api"],
     }
+# [/IA]
 
 
 if __name__ == "__main__":

@@ -27,6 +27,7 @@ if str(ROOT) not in sys.path:
 from src import etapa2, etapa5, markov, plot_utils  # noqa: E402
 
 
+# [IA] Google Gemini (Carbon) e OpenAI Codex (GPT-6.2 Sol) – 2026-11-18/19 – Cadeias absorventes, conferências independentes de N/t/B, episódios empíricos IC 95% e série de Neumann E6
 def run(root: pathlib.Path = ROOT) -> dict[str, Any]:
     plot_utils.setup_bw_style()
     tab_dir = root / "results" / "tabelas"
@@ -219,6 +220,7 @@ def run(root: pathlib.Path = ROOT) -> dict[str, Any]:
 
     summary["all_checks_passed"] = bool(all_ok)
     return summary
+# [/IA]
 
 
 if __name__ == "__main__":

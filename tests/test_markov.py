@@ -26,6 +26,7 @@ from src import markov  # noqa: E402
 from src import etapa7  # noqa: E402
 
 
+# [IA] Google Gemini (Carbon), OpenAI Codex (GPT-6.2 Sol) e Antigravity – 2026-11-18/19 e 2026-12-08 – Suíte pytest para Tabela 1, propriedades (incl. P_hat*1=1) e série manual com lacuna
 def test_tabela1_stationary_and_spectrum():
     P = markov.P_REF
     assert markov.is_stochastic(P, tol=1e-14)
@@ -168,8 +169,10 @@ def test_g2_two_independent_methods_agree():
     res = markov.likelihood_ratio_homogeneity(C_A, C_B)
     assert res["method_diff"] < 1e-12
     assert res["df"] == res["df_scipy"]
+# [/IA]
 
 
+# [IA] OpenAI Codex (GPT-6.2 Sol) – 2026-11-19 – Testes das conferências independentes das Etapas 4, 6 e 7
 def test_spectrum_confirmation_includes_complex_eigenvalues():
     # P = (I + C)/2, com C uma permutação cíclica de quatro estados.
     cycle = np.roll(np.eye(4), 1, axis=1)
@@ -215,4 +218,4 @@ def test_forecast_keeps_test_weeks_out_of_training_and_checks_each_power():
     assert forecast["horizons"][1]["markov"]["log"] == pytest.approx(np.log(2))
     for result in forecast["horizons"].values():
         assert result["power_diff_norm1"] < 1e-12
-    
+# [/IA]

@@ -10,6 +10,7 @@ Cadeias de Markov e a dinâmica dos alertas de dengue no Espírito Santo. Trabal
 ## Arquivos para abrir
 
 - **Relatório** `relatorio/AL-2026-2-TemaA-20212bsi0197-20222bsi0180.pdf` (gerado por `python relatorio/gerar_relatorio.py`). Contém cinco demonstrações, resultados de E1 a E8, discussão, referências e apêndices.
+- **Registro de IA** `IA_REGISTRO.md`. Reúne os prompts relevantes, datas, ferramentas e conferências realizadas (Seção 10); o Apêndice A do relatório traz a tabela consolidada, a marcação por seção/página e o termo de responsabilidade assinado.
 - **Dados e conferências** `data/raw/`, `data/MANIFEST.txt`, `data/manifest_hashes.json`, `data/canal2_portal_snapshot.json` e `data/canal3_sesa_snapshot.json`.
 - **Resultados** `results/resumo_etapas.json`, `results/e1_auditoria.csv`, `results/tabelas/` e `results/figuras/`.
 
