@@ -146,6 +146,7 @@ def run(root: pathlib.Path = ROOT) -> dict[str, Any]:
                 "n_nivel_4": aud.level_counts[4],
                 "elegivel": eligible,
                 "n_versoes_modelo": len(aud.model_versions),
+                "versoes_modelo": json.dumps(aud.model_versions, ensure_ascii=False),
                 "versao_min": aud.model_versions[0] if aud.model_versions else "",
                 "versao_max": aud.model_versions[-1] if aud.model_versions else "",
             }
