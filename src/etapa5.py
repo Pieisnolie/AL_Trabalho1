@@ -28,6 +28,7 @@ if str(ROOT) not in sys.path:
 from src import etapa1, etapa2, markov, plot_utils  # noqa: E402
 
 
+# [IA] Google Gemini (Carbon) e OpenAI Codex (GPT-6.2 Sol) – 2026-11-18/19 – Permanência, corridas não censuradas, M por 2 métodos, Kac e histograma E5
 def load_all_segments(root: pathlib.Path = ROOT) -> dict[str, list[list[tuple[int, int]]]]:
     raw_dir = root / "data" / "raw"
     municipios = json.loads((raw_dir / "ibge_municipios_es.json").read_text(encoding="utf-8"))
@@ -209,6 +210,7 @@ def run(root: pathlib.Path = ROOT) -> dict[str, Any]:
 
     summary["all_checks_passed"] = bool(all_ok)
     return summary
+# [/IA]
 
 
 if __name__ == "__main__":

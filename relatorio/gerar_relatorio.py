@@ -9,6 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 
+# [IA] OpenAI Codex (GPT-6.2 Sol) – 2026-11-19 – Compilação local da fonte LaTeX na classe Ifes8
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", help="Caminho de tectonic ou latexmk.")
@@ -29,6 +30,7 @@ def main() -> None:
         subprocess.run([str(engine_path), *options, "main.tex"], cwd=report, check=True)
         shutil.copyfile(Path(workspace) / "main.pdf", target)
     print(target)
+# [/IA]
 
 
 if __name__ == "__main__":

@@ -25,6 +25,7 @@ if str(ROOT) not in sys.path:
 from src import etapa2, markov, plot_utils  # noqa: E402
 
 
+# [IA] Google Gemini (Carbon) e OpenAI Codex (GPT-6.2 Sol) – 2026-11-18/19 – Análise espectral com conferência pelo polinômio característico, P^52 por 2 métodos e gráfico E4
 def run(root: pathlib.Path = ROOT) -> dict[str, Any]:
     plot_utils.setup_bw_style()
     tab_dir = root / "results" / "tabelas"
@@ -154,6 +155,7 @@ def run(root: pathlib.Path = ROOT) -> dict[str, Any]:
     pd.DataFrame(rows_csv).to_csv(tab_dir / "e4_espectro_convergencia.csv", index=False)
     summary["all_checks_passed"] = bool(all_ok)
     return summary
+# [/IA]
 
 
 if __name__ == "__main__":

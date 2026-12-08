@@ -1,5 +1,86 @@
 \begin{apendicesenv}
 \partapendices
+\chapter{Declaração de uso de inteligência artificial}\label{ap:ia}
+
+Este apêndice consolida o uso de ferramentas de inteligência artificial generativa ao longo do trabalho, conforme a Seção~10 do enunciado. Os pedidos relevantes, resumos das respostas e datas detalhadas constam em \texttt{IA\_REGISTRO.md} na raiz do repositório, e os blocos de código gerados ou substancialmente sugeridos por IA estão delimitados entre \texttt{\# [IA] ...} e \texttt{\# [/IA]} nos arquivos Python (\texttt{src/*.py}, \texttt{run\_all.py}, \texttt{tests/test\_markov.py} e \texttt{relatorio/gerar\_relatorio.py}). Todas as referências bibliográficas, institucionais e jornalísticas citadas foram consultadas nos documentos originais.
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Registro consolidado do uso de ferramentas de inteligência artificial}
+\label{tab:uso-ia}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}p{3.25cm}>{\raggedright\arraybackslash}p{3.25cm}>{\raggedright\arraybackslash}p{3.15cm}}
+\toprule
+Ferramenta, modelo e data & Etapa/seção e finalidade & O que foi produzido & Aceito, modificado ou rejeitado & Como foi verificado \\
+\midrule
+Google Gemini (Carbon), 18 nov. 2026 & Etapas 1--8; código, coleta, testes e figuras & Estrutura inicial, \texttt{src/download.py}, \texttt{markov.py}, \texttt{plot\_utils.py}, \texttt{etapa1.py}--\texttt{etapa8.py}, \texttt{run\_all.py} e suíte inicial de \texttt{test\_markov.py}. & Código-base e dados congelados aceitos após auditoria; afirmações preliminares sem evidência externa foram descartadas. & Tabela~1 do enunciado ($<10^{-6}$), \texttt{pytest}, 80 hashes SHA-256 e execução offline de \texttt{run\_all.py}. \\
+\addlinespace[4pt]
+OpenAI Codex (GPT-6.2 Sol), 19 nov. 2026 & Etapas 1, 4--8 e testes; auditoria, código e depuração & Conciliação offline dos Canais 2 e 3 (\texttt{etapa1.py}), conferências independentes (polinômio característico, sobrevivência, potências e produto anual), 3 testes extras e \texttt{gerar\_relatorio.py}. & Verificações independentes, testes e compilador aceitos integralmente e integrados ao fluxo em dupla. & Discrepâncias entre métodos $<10^{-10}$ (Tabela~\ref{tab:discrepancias}), 9 testes no \texttt{pytest} e comparação com os CSVs salvos. \\
+\addlinespace[4pt]
+OpenAI Codex (GPT-6.2 Sol), 19 nov. 2026 & Pré-textuais e Seções 1--6; redação, tradução e fontes & Redação assistida em LaTeX (\texttt{ifes8}) de Resumo/Abstract, Seções 1--6 e \texttt{referencias.bib}. & Estrutura e texto-base aceitos e revisados; metadados de autoria, legendas, Canal~3 e apêndices modificados na fase em dupla. & Conferência de cada número contra \texttt{results/}, revisão das 5 demonstrações e consulta às fontes no original. \\
+\addlinespace[4pt]
+Antigravity \newline (Gemini/Claude) e Astra, 01--07 dez. 2026 & Repositório, E1, Seções 1, 3, 4 e Apêndice~C; depuração e revisão & Ajuste em \texttt{.gitattributes} (\texttt{data/raw/** -text}), coluna \texttt{versoes\_modelo} (\texttt{etapa1.py}), refinamento do Canal~3, legenda da Fig.~E6, referências automáticas e Apêndice~C. & Rejeitadas a regra \mbox{\texttt{* text=auto}} (quebrava hashes no Windows) e a versão burocrática do Apêndice~C; demais ajustes aceitos após revisão. & Clone limpo no Windows com 80/80 hashes válidos, \texttt{pytest}, \texttt{run\_all.py} e inspeção visual do PDF. \\
+\addlinespace[4pt]
+Antigravity (assistente), 08 dez. 2026 & Testes e Seção~10 (Apêndice~A); auditoria, código e revisão & Checagem explícita $\widehat{P}\mathbf{1}=\mathbf{1}$ (MLE e Laplace) em \texttt{test\_markov.py}, marcações \texttt{\# [IA]}, \texttt{IA\_REGISTRO.md} e Apêndice~A. & Conteúdo revisado pelos dois integrantes antes da compilação final, do \textit{merge} na \texttt{main} e da \textit{tag} \texttt{entrega-final}. & \texttt{pytest} (9/9), \texttt{run\_all.py} offline, checagem de páginas textuais (15--20) e ausência de referências quebradas. \\
+\bottomrule
+\end{tabular}
+\par\footnotesize Fonte: elaborada pelos autores com base em \texttt{IA\_REGISTRO.md} e no histórico do repositório.
+\end{table}
+
+\clearpage
+\noindent\textbf{Identificação de texto redigido, traduzido ou revisado com apoio de IA}
+
+A Tabela~\ref{tab:texto-ia} mapeia as partes do relatório que contaram com apoio de ferramentas de IA na redação inicial, tradução ou revisão editorial. Todos os trechos foram lidos, conferidos contra os resultados computacionais e revisados integralmente pelos autores.
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\caption{Partes do relatório com redação, tradução ou revisão assistida por IA}
+\label{tab:texto-ia}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{7.4cm}}
+\toprule
+Seção ou parte do texto & Páginas & Escopo da assistência e revisão dos autores \\
+\midrule
+Resumo e \textit{Abstract} & Pré-textuais & Redação inicial e tradução para o inglês (Codex, 19 nov.); revisados pelos autores. \\
+Seção~\ref{ch:introducao} -- Introdução & p.~\pageref{ch:introducao}--8 & Redação assistida (Codex, 19 nov.) e revisão de referências/apêndices (Antigravity, 06--08 dez.). \\
+Seção~\ref{ch:fundamentacao} -- Fundamentação teórica & p.~\pageref{ch:fundamentacao}--12 & Redação e formatação das demonstrações e métodos numéricos (Codex, 19 nov.); conferidas passo a passo pelos autores. \\
+Seção~\ref{ch:dados} -- Dados e método & p.~\pageref{ch:dados}--14 & Redação assistida (Codex, 19 nov.) e refinamento do Canal~3 e referências (Astra/Antigravity, 06--07 dez.). \\
+Seção~\ref{cap:resultados} -- Resultados (4.1 a 4.8) & p.~\pageref{cap:resultados}--22 & Redação assistida a partir de \texttt{results/} (Codex, 19 nov.) e ajuste da legenda da Fig.~6 (Astra, 07 dez.); números conferidos contra os CSVs e JSON. \\
+Seção~\ref{ch:discussao} -- Discussão (5.1 a 5.4) & p.~\pageref{ch:discussao}--24 & Redação assistida com consulta às fontes originais (Codex, 19 nov.); revisada criticamente pela dupla. \\
+Seção~\ref{ch:conclusao} -- Conclusão & p.~\pageref{ch:conclusao} & Redação inicial assistida (Codex, 19 nov.); revisada pela dupla. \\
+Apêndices~\ref{ap:ia}, \ref{ap:artefatos} e \ref{ap:contribuicoes} & Pós-textuais & Elaboração e revisão assistida (Codex, 19 nov.; Antigravity, 07--08 dez.); revisados e aprovados pelos integrantes. \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Fonte: elaborada pelos autores.
+\end{table}
+
+\vspace{0.15cm}
+\noindent\textbf{Termo de responsabilidade}
+
+\smallskip
+\noindent Declaramos, para os devidos fins da disciplina de Álgebra Linear (IFES Campus Serra, 2026/2), que a presente declaração de uso de inteligência artificial e o arquivo \texttt{IA\_REGISTRO.md} no repositório do trabalho são completos e verdadeiros, que todas as fontes citadas foram consultadas nos documentos originais, que compreendemos integralmente o código, os cálculos, as demonstrações e o texto entregues, e que respondemos integralmente por eventuais erros ou omissões.
+
+\smallskip
+\noindent Serra (ES), 8 de dezembro de 2026.
+
+\vspace{0.15cm}
+\noindent
+\begin{minipage}[b]{0.46\textwidth}
+\centering
+\includegraphics[height=1.05cm,keepaspectratio]{assinaturas/assinatura_bernardo.png}\\[-6pt]
+\rule{\linewidth}{0.4pt}\\[3pt]
+\textbf{Bernardo Simão Rosa}\\
+Matrícula: 20212bsi0197
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.46\textwidth}
+\centering
+\includegraphics[height=1.05cm,keepaspectratio]{assinaturas/assinatura_dominic.png}\\[-6pt]
+\rule{\linewidth}{0.4pt}\\[3pt]
+\textbf{Dominic Michael Cassidy}\\
+Matrícula: 20222bsi0180
+\end{minipage}
+
 \chapter{Comandos e artefatos}\label{ap:artefatos}
 
 O comando \texttt{python run\_all.py} chama as etapas abaixo em sequência. As tabelas estão em \texttt{results/tabelas/} e as figuras em \texttt{results/figuras/}. O arquivo \texttt{results/resumo\_etapas.json} reúne as verificações e os resultados numéricos por etapa.

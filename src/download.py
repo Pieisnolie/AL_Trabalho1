@@ -36,6 +36,7 @@ INFODENGUE_URL = (
 )
 
 
+# [IA] Google Gemini (Carbon) – 2026-11-18 – Download resiliente com registro SHA-256 e manifesto auditável
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -200,6 +201,7 @@ def main(force: bool = False) -> None:
         encoding="utf-8",
     )
     print(f"[download] Concluído! Manifesto gravado em {MANIFEST_TXT}")
+# [/IA]
 
 
 if __name__ == "__main__":

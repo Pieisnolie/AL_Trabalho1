@@ -27,6 +27,7 @@ if str(ROOT) not in sys.path:
 from src import etapa1, etapa2, markov  # noqa: E402
 
 
+# [IA] Google Gemini (Carbon) – 2026-11-18 – Distribuição estacionária por 3 métodos, primitividade e ocupação empírica E3
 def run(root: pathlib.Path = ROOT) -> dict[str, Any]:
     tab_dir = root / "results" / "tabelas"
     tab_dir.mkdir(parents=True, exist_ok=True)
@@ -124,6 +125,7 @@ def run(root: pathlib.Path = ROOT) -> dict[str, Any]:
     summary["max_method_diff"] = max_global_diff
     summary["all_checks_passed"] = bool(all_ok)
     return summary
+# [/IA]
 
 
 if __name__ == "__main__":

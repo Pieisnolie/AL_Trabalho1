@@ -48,6 +48,7 @@ P_REF = np.array(
 )
 
 
+# [IA] Google Gemini (Carbon) – 2026-11-18 – Calendário epidemiológico SINAN e auditoria de lacunas/duplicatas
 def epi_year_start_sunday(year: int) -> dt.date:
     """Retorna o domingo inicial da SE 01 do ano epidemiológico brasileiro (SINAN).
 
@@ -203,8 +204,10 @@ def count_transitions_series(se_list: list[int], levels: list[int | float | None
     y_max = max(se // 100 for se in se_list)
     audit = prepare_and_audit_series(df_tmp, year_start=y_min, year_end=y_max)
     return count_transitions_from_segments(audit.contiguous_segments)
+# [/IA]
 
 
+# [IA] Google Gemini (Carbon) – 2026-11-18 – Estimação MLE, suavização de Laplace, estacionária (3 métodos) e primitividade
 def estimate_transition_matrix(
     C: np.ndarray,
     alpha: float = 0.0,
@@ -301,8 +304,10 @@ def primitivity_index(P: np.ndarray, max_k: int | None = None) -> int | None:
             return k
         B_pow = (B_pow @ B_step > 0).astype(np.int64)
     return None
+# [/IA]
 
 
+# [IA] Google Gemini (Carbon) e OpenAI Codex (GPT-6.2 Sol) – 2026-11-18/19 – Espectro, conferência pelo polinômio característico, meia-vida e potências
 def spectral_analysis(P: np.ndarray) -> dict[str, Any]:
     """Calcula autovalores ordenados por módulo, |lambda_2|, meia-vida e condicionamento de V."""
     P = np.asarray(P, dtype=np.float64)
@@ -381,8 +386,10 @@ def matrix_power_diagonalization(P: np.ndarray, exp: int) -> np.ndarray:
     lam_pow = np.diag(spec["eigenvalues"] ** exp)
     P_pow_complex = V @ lam_pow @ V_inv
     return np.real_if_close(P_pow_complex, tol=1e8).astype(np.float64)
+# [/IA]
 
 
+# [IA] Google Gemini (Carbon) e OpenAI Codex (GPT-6.2 Sol) – 2026-11-18/19 – Primeira passagem (2 métodos), corridas, absorção e conferência iterativa
 def mean_first_passage_systems(P: np.ndarray) -> np.ndarray:
     """Calcula M = (m_ij) resolvendo n sistemas lineares (n-1)x(n-1) e m_jj = 1 + sum_{k!=j} p_jk m_kj."""
     P = np.asarray(P, dtype=np.float64)
@@ -634,8 +641,10 @@ def empirical_yellow_escalation_episodes(segments: list[list[tuple[int, int]]]) 
         "ci95_wilson": (w_low, w_high),
         "episodes": outcomes,
     }
+# [/IA]
 
 
+# [IA] Google Gemini (Carbon) – 2026-11-18 – Avaliação preditiva (Brier/Log Score), teste G^2 e cadeia de 2ª ordem
 def brier_and_log_scores(
     probs: np.ndarray,
     observed_states: np.ndarray,
@@ -827,3 +836,4 @@ def second_order_markov_analysis(segments: list[list[tuple[int, int]]]) -> dict[
         "marginal_Xt": marginal_Xt,
         "marginal_consistency_diff": float(np.sum(np.abs(marginal_Xt - marginal_Xprev))),
     }
+# [/IA]
